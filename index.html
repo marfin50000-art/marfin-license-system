@@ -62,29 +62,6 @@ button:disabled{opacity:.5;cursor:wait}
 .foot{text-align:center;margin-top:23px;color:#826767;font-size:10px;letter-spacing:1.5px}
 .admin{text-align:center;margin-top:17px}
 .admin a{color:#bd7777;text-decoration:none;font-size:11px;letter-spacing:2px}
-
-/* MUSIC PANEL */
-.music-panel{
- position:fixed;right:14px;bottom:14px;z-index:20;
- width:min(250px,calc(100vw - 28px));padding:13px;
- border:1px solid #713030;border-radius:14px;
- background:linear-gradient(145deg,#241010ee,#100808f2);
- box-shadow:0 10px 35px #000b,0 0 18px #e11d1d20;
- backdrop-filter:blur(10px)
-}
-.music-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.music-title{font-size:11px;font-weight:900;letter-spacing:1.5px;color:#ffb0b0}
-.music-status{font-size:9px;color:#c58c8c}
-.music-toggle{
- margin-top:10px;width:100%;padding:10px;border:1px solid #ff6868;
- border-radius:9px;background:linear-gradient(100deg,#c91c1c,#741010);
- color:#fff;font-size:11px;font-weight:900;letter-spacing:1px;cursor:pointer
-}
-.music-volume{display:flex;align-items:center;gap:9px;margin-top:10px}
-.music-volume label{font-size:9px;color:#d5aaaa;white-space:nowrap}
-.music-volume input{width:100%;accent-color:#ff4545}
-#volumeValue{min-width:31px;text-align:right;font-size:10px;color:#ffaaaa}
-@media(max-width:480px){.music-panel{right:10px;bottom:10px}}
 </style>
 </head>
 <body>
@@ -107,11 +84,13 @@ button:disabled{opacity:.5;cursor:wait}
  <h1>MARFIN VIP</h1>
  <p>PREMIUM LICENSE SYSTEM</p>
 </header>
+
 <div class="stats">
  <div class="stat"><strong>24H</strong><span>VALIDITY</span></div>
  <div class="stat"><strong>1</strong><span>DEVICE</span></div>
  <div class="stat"><strong>FAST</strong><span>DELIVERY</span></div>
 </div>
+
 <section class="card">
  <div class="heading"><span class="dot"></span><h2>GET LICENSE KEY</h2></div>
  <p class="sub">Generate your MARFIN VIP license key instantly. Your license is valid for 24 hours.</p>
@@ -119,37 +98,45 @@ button:disabled{opacity:.5;cursor:wait}
  <div id="result" class="result" role="status"></div>
  <a class="telegram" href="https://t.me/MarfinMODS" target="_blank" rel="noopener">JOIN TELEGRAM CHANNEL</a>
 </section>
+
 <p class="foot">SECURED BY MARFIN VIP</p>
 <div class="admin"><a href="/admin.html">ADMIN PANEL</a></div>
 </div>
 </main>
 
-<audio id="bgMusic" src="./marfin-background.mp3" preload="none" loop></audio>
-
-<aside class="music-panel" aria-label="Pengaturan musik">
- <div class="music-top">
-  <span class="music-title">♫ MARFIN MUSIC</span>
-  <span class="music-status" id="musicStatus">OFF</span>
- </div>
- <button type="button" class="music-toggle" id="musicToggle" aria-pressed="false">MUSIC ON</button>
- <div class="music-volume">
-  <label for="musicVolume">VOLUME</label>
-  <input id="musicVolume" type="range" min="0" max="100" value="50">
-  <span id="volumeValue">50%</span>
- </div>
-</aside>
+<audio id="bgMusic" src="./marfin-background.mp3" preload="auto" loop></audio>
 
 <script>
 const intro=document.getElementById("intro");
 const app=document.getElementById("app");
+const bgMusic=document.getElementById("bgMusic");
+
+bgMusic.volume=0.5;
+
+function startMusic(){
+ if(!bgMusic.paused) return;
+ bgMusic.play().catch(()=>{
+  // Browser HP mungkin memblokir autoplay bersuara.
+ });
+}
 
 setTimeout(()=>{
  intro.classList.add("hide");
  setTimeout(()=>{
   intro.style.display="none";
   app.classList.add("show");
+  startMusic();
  },700);
 },3000);
+
+// Coba lagi otomatis saat pengguna pertama kali menyentuh halaman.
+document.addEventListener("pointerdown",()=>{
+ if(bgMusic.paused) startMusic();
+},{once:true});
+
+document.addEventListener("keydown",()=>{
+ if(bgMusic.paused) startMusic();
+},{once:true});
 
 const btn=document.getElementById("get");
 const result=document.getElementById("result");
@@ -168,28 +155,37 @@ btn.addEventListener("click",async()=>{
  btn.textContent="PROCESSING...";
  result.style.display="block";
  result.textContent="Connecting to MARFIN VIP server...";
+
  try{
   const response=await fetch("/api/getkey",{
    method:"POST",
    headers:{"Content-Type":"application/json"},
    body:JSON.stringify({deviceId:getDeviceId()})
   });
+
   const data=await response.json();
+
   if(!response.ok||!data.ok){
    result.textContent=data.message||"Failed to generate license key.";
    return;
   }
+
   result.replaceChildren();
+
   const title=document.createElement("strong");
   title.textContent="LICENSE KEY GENERATED SUCCESSFULLY";
+
   const key=document.createElement("div");
   key.className="key";
   key.textContent=data.key;
+
   const expiry=document.createElement("div");
   expiry.textContent="Expires: "+new Date(data.expiresAt).toLocaleString("id-ID");
+
   const copy=document.createElement("button");
   copy.className="action copy";
   copy.textContent="COPY LICENSE KEY";
+
   copy.onclick=async()=>{
    try{
     await navigator.clipboard.writeText(data.key);
@@ -198,7 +194,9 @@ btn.addEventListener("click",async()=>{
     copy.textContent="COPY FAILED - SELECT KEY MANUALLY";
    }
   };
+
   result.append(title,key,expiry,copy);
+
  }catch(error){
   result.textContent="Server connection failed. Please try again.";
  }finally{
@@ -206,46 +204,6 @@ btn.addEventListener("click",async()=>{
   btn.textContent="GET LICENSE KEY";
  }
 });
-
-/* MUSIC CONTROL */
-const bgMusic=document.getElementById("bgMusic");
-const musicToggle=document.getElementById("musicToggle");
-const musicStatus=document.getElementById("musicStatus");
-const musicVolume=document.getElementById("musicVolume");
-const volumeValue=document.getElementById("volumeValue");
-
-bgMusic.volume=Number(musicVolume.value)/100;
-
-musicVolume.addEventListener("input",()=>{
- const volume=Number(musicVolume.value);
- bgMusic.volume=volume/100;
- volumeValue.textContent=volume+"%";
-});
-
-function setMusicState(isOn){
- musicToggle.textContent=isOn?"MUSIC OFF":"MUSIC ON";
- musicToggle.setAttribute("aria-pressed",String(isOn));
- musicStatus.textContent=isOn?"ON":"OFF";
-}
-
-musicToggle.addEventListener("click",async()=>{
- if(!bgMusic.paused){
-  bgMusic.pause();
-  setMusicState(false);
-  return;
- }
- try{
-  await bgMusic.play();
-  setMusicState(true);
- }catch(error){
-  setMusicState(false);
-  musicStatus.textContent="TAP TO RETRY";
- }
-});
-
-bgMusic.addEventListener("ended",()=>setMusicState(false));
-bgMusic.addEventListener("pause",()=>setMusicState(false));
-bgMusic.addEventListener("play",()=>setMusicState(true));
 </script>
 </body>
 </html>
