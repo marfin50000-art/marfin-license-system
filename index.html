@@ -1,29 +1,160 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080808"><title>MARFIN VIP — GET KEY</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080610">
+<title>MARFIN VIP — GET LICENSE KEY</title>
 <style>
-:root{color-scheme:dark;--bg:#070610;--panel:#100d1c;--line:#30244b;--white:#f7f4ff;--muted:#aaa0bd;--accent:#a78bfa;--glow:#8b5cf6}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#35205f 0,transparent 48%),radial-gradient(ellipse at 100% 100%,#1c1233 0,transparent 42%),var(--bg);color:var(--white);font:15px Inter,system-ui,Arial,sans-serif;min-height:100vh;display:grid;place-items:center;padding:24px}
-.wrap{width:min(100%,480px)}.brand{text-align:center;margin-bottom:26px}.mark{width:66px;height:66px;border:1px solid #8b5cf688;border-radius:21px;display:grid;place-items:center;margin:0 auto 16px;font-weight:900;font-size:26px;background:linear-gradient(145deg,#26183f,#100d1c);box-shadow:0 0 34px #8b5cf633,inset 0 0 20px #a78bfa12;color:#d8c7ff}.brand h1{font-size:27px;letter-spacing:4px;margin:0;text-shadow:0 0 25px #a78bfa55}.brand p{color:#b8a8d5;letter-spacing:2.6px;font-size:10px;margin-top:9px}
-.card{background:linear-gradient(145deg,#171126ed,#0d0a17f5);border:1px solid #493568;border-radius:24px;padding:27px;box-shadow:0 22px 70px #0009,0 0 35px #8b5cf614}.card h2{margin:0 0 9px;font-size:21px;letter-spacing:.5px}.sub{color:var(--muted);font-size:14px;line-height:1.65;margin:0 0 25px}
-label{display:block;color:#c9bce0;font-size:11px;font-weight:700;letter-spacing:1.4px;margin:0 0 9px}input{width:100%;padding:16px;border:1px solid #493568;border-radius:13px;background:#090712;color:white;outline:none;font-size:15px}input:focus{border-color:#a78bfa;box-shadow:0 0 0 3px #8b5cf626}
-button{width:100%;border:1px solid #c4a8ff;background:linear-gradient(100deg,#a78bfa,#7c3aed);color:#10091f;border-radius:13px;padding:15px;font-weight:900;letter-spacing:.5px;margin-top:15px;cursor:pointer;box-shadow:0 8px 24px #7c3aed35}button:disabled{opacity:.5}
-.result{display:none;margin-top:18px;border:1px solid #6d5298;background:#171126;border-radius:14px;padding:15px;font-size:14px;line-height:1.65}.foot{text-align:center;color:#887b9d;font-size:11px;letter-spacing:1px;margin-top:22px}.adminlink{display:block;text-align:center;color:#b9a4e8;font-size:12px;letter-spacing:1.5px;margin-top:17px;text-decoration:none}.adminlink:hover{color:#fff}
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;padding:25px 18px;
+ display:grid;place-items:center;
+ background:radial-gradient(ellipse at 50% 0%,#39205e,transparent 55%),#080610;
+ color:#f7f4ff;font-family:Arial,sans-serif
+}
+.wrap{width:100%;max-width:460px}
+.brand{text-align:center;margin-bottom:28px}
+.mark{
+ width:68px;height:68px;margin:auto auto 15px;
+ display:grid;place-items:center;border:1px solid #8b5cf6;
+ border-radius:20px;font-size:27px;font-weight:bold;
+ color:#d8c7ff;box-shadow:0 0 30px #8b5cf655
+}
+h1{letter-spacing:4px;font-size:27px;margin:0}
+.brand p{font-size:10px;letter-spacing:3px;color:#b9a8d5}
+.card{
+ padding:26px;border:1px solid #493568;border-radius:23px;
+ background:linear-gradient(145deg,#191329,#0e0b18);
+ box-shadow:0 20px 60px #0009
+}
+h2{font-size:21px;margin:0 0 10px}
+.sub{color:#aaa0bd;line-height:1.6;font-size:14px}
+label{display:block;margin:22px 0 9px;color:#c9bce0;
+font-size:11px;font-weight:bold;letter-spacing:1.5px}
+select{
+ width:100%;padding:16px;border-radius:12px;
+ border:1px solid #493568;background:#090712;
+ color:white;font-size:15px
+}
+button{
+ width:100%;padding:16px;margin-top:18px;
+ border:0;border-radius:13px;
+ background:linear-gradient(100deg,#a78bfa,#7c3aed);
+ color:#10091f;font-size:15px;font-weight:900;
+ cursor:pointer
+}
+button:disabled{opacity:.5}
+.result{
+ display:none;margin-top:18px;padding:16px;
+ border:1px solid #6d5298;border-radius:13px;
+ background:#171126;line-height:1.6;overflow-wrap:anywhere
+}
+.key{font-weight:bold;color:#d8c7ff;margin:12px 0}
+.copy{background:#33204f;color:white;margin-top:10px}
+.foot{text-align:center;color:#887b9d;font-size:11px;
+letter-spacing:1px;margin-top:23px}
+.admin{text-align:center;margin-top:18px}
+.admin a{color:#b9a4e8;text-decoration:none;font-size:12px;letter-spacing:2px}
 </style>
 </head>
-<body><main class="wrap">
-<header class="brand"><div class="mark">M</div><h1>MARFIN VIP</h1><p>LICENSE VERIFICATION SYSTEM</p></header>
-<section class="card"><h2>GET KEY / VERIFY</h2><p class="sub">Masukkan license key untuk memeriksa status dan masa aktifnya.</p>
-<form id="form"><label for="key">LICENSE KEY</label><input id="key" autocomplete="off" placeholder="MARFIN-XXXX-XXXX..." required maxlength="100"><button id="submit">CEK LICENSE KEY</button></form>
-<div id="result" class="result" role="status"></div>
-</section><p class="foot">SECURE LICENSE SYSTEM · MARFIN VIP</p><a class="adminlink" href="/admin.html">ADMIN PANEL</a>
+<body>
+<main class="wrap">
+<header class="brand">
+ <div class="mark">M</div>
+ <h1>MARFIN VIP</h1>
+ <p>PREMIUM LICENSE SYSTEM</p>
+</header>
+
+<section class="card">
+ <h2>GET LICENSE KEY</h2>
+ <p class="sub">Pilih durasi license key dan tekan tombol di bawah untuk mengambil key.</p>
+
+ <label for="duration">PILIH DURASI</label>
+ <select id="duration">
+  <option value="3600">1 Jam</option>
+  <option value="7200">2 Jam</option>
+  <option value="86400">1 Hari</option>
+  <option value="172800">2 Hari</option>
+  <option value="259200">3 Hari</option>
+  <option value="345600">4 Hari</option>
+  <option value="432000">5 Hari</option>
+  <option value="518400">6 Hari</option>
+  <option value="604800">7 Hari</option>
+  <option value="1209600">14 Hari</option>
+  <option value="2592000">30 Hari</option>
+ </select>
+
+ <button id="get">GET LICENSE KEY</button>
+ <div id="result" class="result" role="status"></div>
+</section>
+
+<p class="foot">SECURE LICENSE SYSTEM · MARFIN VIP</p>
+<div class="admin"><a href="/admin.html">ADMIN PANEL</a></div>
 </main>
+
 <script>
-const form=document.querySelector("#form"),input=document.querySelector("#key"),result=document.querySelector("#result"),btn=document.querySelector("#submit");
-form.addEventListener("submit",async e=>{e.preventDefault();btn.disabled=true;btn.textContent="MEMERIKSA...";result.style.display="block";result.textContent="Menghubungkan ke server...";
-try{const r=await fetch("/api/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key:input.value.trim()})});const d=await r.json();result.textContent=d.message+(d.valid&&d.expiresAt?" Masa aktif sampai: "+new Date(d.expiresAt).toLocaleString("id-ID"):"");result.style.borderColor=d.valid?"#777":"#633";}
-catch{result.textContent="Tidak dapat menghubungi server. Coba lagi."}
-finally{btn.disabled=false;btn.textContent="CEK LICENSE KEY";}});
-</script></body></html>
+const btn=document.getElementById("get");
+const duration=document.getElementById("duration");
+const result=document.getElementById("result");
+
+function getDeviceId(){
+ let id=localStorage.getItem("marfin_device_id");
+ if(!id){
+  id=crypto.randomUUID();
+  localStorage.setItem("marfin_device_id",id);
+ }
+ return id;
+}
+
+btn.addEventListener("click",async()=>{
+ btn.disabled=true;
+ btn.textContent="MEMPROSES...";
+ result.style.display="block";
+ result.textContent="Menghubungkan ke server...";
+
+ try{
+  const response=await fetch("/api/getkey",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    deviceId:getDeviceId(),
+    durationSeconds:Number(duration.value)
+   })
+  });
+
+  const data=await response.json();
+
+  if(!data.ok){
+   result.textContent=data.message||"Gagal mengambil key.";
+   return;
+  }
+
+  result.innerHTML="";
+  const message=document.createElement("div");
+  message.textContent="LICENSE KEY BERHASIL DIBUAT";
+  const key=document.createElement("div");
+  key.className="key";
+  key.textContent=data.key;
+  const expiry=document.createElement("div");
+  expiry.textContent="Masa aktif sampai: "+new Date(data.expiresAt).toLocaleString("id-ID");
+  const copy=document.createElement("button");
+  copy.className="copy";
+  copy.textContent="SALIN LICENSE KEY";
+  copy.onclick=async()=>{
+   await navigator.clipboard.writeText(data.key);
+   copy.textContent="BERHASIL DISALIN";
+  };
+  result.append(message,key,expiry,copy);
+
+ }catch(error){
+  result.textContent="Tidak dapat menghubungi server. Coba lagi.";
+ }finally{
+  btn.disabled=false;
+  btn.textContent="GET LICENSE KEY";
+ }
+});
+</script>
+</body>
+</html>
