@@ -53,17 +53,6 @@ h1{font-size:29px;letter-spacing:4px;margin:0}
 }
 h2{font-size:20px;margin:0;letter-spacing:1px}
 .sub{font-size:13px;color:#bca5a5;line-height:1.7;margin:12px 0 23px}
-label{
- display:block;font-size:10px;letter-spacing:2px;
- color:#e0baba;font-weight:bold;margin:18px 0 9px
-}
-select{
- width:100%;padding:16px;
- border:1px solid #603030;border-radius:11px;
- background:#0c0808;color:white;font-size:14px;
- outline:none
-}
-select:focus{border-color:#ff4242}
 button{
  width:100%;padding:16px;margin-top:16px;
  border:1px solid #ff6868;border-radius:11px;
@@ -72,7 +61,7 @@ button{
  letter-spacing:1px;cursor:pointer;
  box-shadow:0 8px 25px #e11d1d30
 }
-button:disabled{opacity:.5}
+button:disabled{opacity:.5;cursor:wait}
 .telegram{
  display:block;text-decoration:none;text-align:center;
  padding:15px;margin-top:12px;border-radius:11px;
@@ -103,7 +92,7 @@ button:disabled{opacity:.5}
 </header>
 
 <div class="stats">
- <div class="stat"><strong>24H</strong><span>SUPPORT</span></div>
+ <div class="stat"><strong>24H</strong><span>VALIDITY</span></div>
  <div class="stat"><strong>1</strong><span>DEVICE</span></div>
  <div class="stat"><strong>FAST</strong><span>DELIVERY</span></div>
 </div>
@@ -115,11 +104,9 @@ button:disabled{opacity:.5}
  </div>
 
  <p class="sub">
-  Select your license duration and generate your MARFIN VIP license key instantly.
+  Generate your MARFIN VIP license key instantly.
+  Your license is valid for 24 hours.
  </p>
-
- <label for="duration">SELECT DURATION</label>
- <select id="duration"></select>
 
  <button id="get">GET LICENSE KEY</button>
 
@@ -140,15 +127,7 @@ button:disabled{opacity:.5}
 
 <script>
 const btn=document.getElementById("get");
-const duration=document.getElementById("duration");
 const result=document.getElementById("result");
-
-for(let i=1;i<=30;i++){
- const option=document.createElement("option");
- option.value=i*86400;
- option.textContent=i+" Hari";
- duration.appendChild(option);
-}
 
 function getDeviceId(){
  let id=localStorage.getItem("marfin_device_id");
@@ -170,8 +149,7 @@ btn.addEventListener("click",async()=>{
    method:"POST",
    headers:{"Content-Type":"application/json"},
    body:JSON.stringify({
-    deviceId:getDeviceId(),
-    durationSeconds:Number(duration.value)
+    deviceId:getDeviceId()
    })
   });
 
