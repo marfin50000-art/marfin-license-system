@@ -9,25 +9,11 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:#090707;color:white;font-family:Arial,sans-serif}
-.intro{
- position:fixed;inset:0;z-index:10;
- display:flex;align-items:center;justify-content:center;
- text-align:center;padding:25px;overflow:hidden;
- background:radial-gradient(ellipse at center,#4b0808 0%,#160505 48%,#050505 100%);
- transition:opacity .7s,visibility .7s
-}
+.intro{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;text-align:center;padding:25px;overflow:hidden;background:radial-gradient(ellipse at center,#4b0808 0%,#160505 48%,#050505 100%);transition:opacity .7s,visibility .7s}
 .intro.hide{opacity:0;visibility:hidden}
 .intro-content{width:100%;max-width:440px;animation:enter 1s ease}
 @keyframes enter{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
-.intro-logo{
- width:100px;height:100px;margin:0 auto 28px;
- display:grid;place-items:center;
- border:2px solid #ff3838;border-radius:25px;
- background:linear-gradient(145deg,#501010,#100505);
- color:#ff5555;font-size:55px;font-weight:900;
- box-shadow:0 0 35px #ff222277;
- animation:glow 1.3s infinite alternate,float 2s ease-in-out infinite
-}
+.intro-logo{width:100px;height:100px;margin:0 auto 28px;display:grid;place-items:center;border:2px solid #ff3838;border-radius:25px;background:linear-gradient(145deg,#501010,#100505);color:#ff5555;font-size:55px;font-weight:900;box-shadow:0 0 35px #ff222277;animation:glow 1.3s infinite alternate,float 2s ease-in-out infinite}
 @keyframes glow{to{box-shadow:0 0 55px #ff2222cc}}
 @keyframes float{50%{transform:translateY(-9px)}}
 .intro h1{margin:0;font-size:34px;letter-spacing:5px}
@@ -84,13 +70,11 @@ button:disabled{opacity:.5;cursor:wait}
  <h1>MARFIN VIP</h1>
  <p>PREMIUM LICENSE SYSTEM</p>
 </header>
-
 <div class="stats">
  <div class="stat"><strong>24H</strong><span>VALIDITY</span></div>
  <div class="stat"><strong>1</strong><span>DEVICE</span></div>
  <div class="stat"><strong>FAST</strong><span>DELIVERY</span></div>
 </div>
-
 <section class="card">
  <div class="heading"><span class="dot"></span><h2>GET LICENSE KEY</h2></div>
  <p class="sub">Generate your MARFIN VIP license key instantly. Your license is valid for 24 hours.</p>
@@ -98,7 +82,6 @@ button:disabled{opacity:.5;cursor:wait}
  <div id="result" class="result" role="status"></div>
  <a class="telegram" href="https://t.me/MarfinMODS" target="_blank" rel="noopener">JOIN TELEGRAM CHANNEL</a>
 </section>
-
 <p class="foot">SECURED BY MARFIN VIP</p>
 <div class="admin"><a href="/admin.html">ADMIN PANEL</a></div>
 </div>
@@ -122,10 +105,17 @@ function startMusic(){
   document.removeEventListener("pointerdown",startMusic);
   document.removeEventListener("keydown",startMusic);
  }).catch(()=>{
-  // Jika autoplay diblokir browser,
-  // coba lagi saat ada interaksi pengguna.
+  // Browser mungkin memblokir autoplay.
+  // Coba kembali setelah interaksi pengguna.
  });
 }
+
+// COBA PUTAR MUSIK SEJAK INTRO DIMULAI
+startMusic();
+
+// Jika autoplay diblokir, coba saat pengguna mengetuk layar.
+document.addEventListener("pointerdown",startMusic);
+document.addEventListener("keydown",startMusic);
 
 setTimeout(()=>{
  intro.classList.add("hide");
@@ -133,26 +123,19 @@ setTimeout(()=>{
  setTimeout(()=>{
   intro.style.display="none";
   app.classList.add("show");
-  startMusic();
  },700);
 
 },3000);
-
-// Coba lagi jika browser memblokir autoplay.
-document.addEventListener("pointerdown",startMusic);
-document.addEventListener("keydown",startMusic);
 
 const btn=document.getElementById("get");
 const result=document.getElementById("result");
 
 function getDeviceId(){
  let id=localStorage.getItem("marfin_device_id");
-
  if(!id){
   id=crypto.randomUUID();
   localStorage.setItem("marfin_device_id",id);
  }
-
  return id;
 }
 
