@@ -4,10 +4,7 @@ import {
   readBody, hashKey, generateKey
 } from "./_db.js";
 
-const allowedDurations = new Set([
-  3600, 7200,
-  ...Array.from({ length: 30 }, (_, i) => (i + 1) * 86400)
-]);
+const DURATION = 86400; // 24 jam
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
@@ -17,7 +14,6 @@ export default async function handler(req, res) {
   try {
     const body = readBody(req);
     const deviceId = body.deviceId;
-    const duration = Number(body.durationSeconds);
 
     if (
       typeof deviceId !== "string" ||
@@ -26,13 +22,6 @@ export default async function handler(req, res) {
       return json(res, 400, {
         ok: false,
         message: "ID perangkat tidak valid."
-      });
-    }
-
-    if (!allowedDurations.has(duration)) {
-      return json(res, 400, {
-        ok: false,
-        message: "Durasi tidak valid."
       });
     }
 
@@ -49,8 +38,6 @@ export default async function handler(req, res) {
       });
     }
 
-    // Hanya key yang belum dicabut dan belum kedaluwarsa
-    // yang menghalangi perangkat mengambil key baru.
     const existing = await sql`
       SELECT id FROM license_keys
       WHERE device_id = ${deviceId}
@@ -62,7 +49,7 @@ export default async function handler(req, res) {
     if (existing.length) {
       return json(res, 429, {
         ok: false,
-        message: "Perangkat masih memiliki key aktif."
+        message: "Perangkat ini masih memiliki key aktif."
       });
     }
 
@@ -74,8 +61,8 @@ export default async function handler(req, res) {
         (key_hash, key_prefix, duration_seconds,
          expires_at, device_id)
       VALUES
-        (${keyHash}, ${key.slice(0, 15)}, ${duration},
-         NOW() + (${duration} * INTERVAL '1 second'),
+        (${keyHash}, ${key.slice(0, 15)}, ${DURATION},
+         NOW() + (${DURATION} * INTERVAL '1 second'),
          ${deviceId})
       RETURNING id, expires_at
     `;
@@ -88,7 +75,8 @@ export default async function handler(req, res) {
     });
 
   } catch (error) {
-    console.error("GETKEY ERROR:", error);
+    console.error("GET KEY ERROR:", error);
+
     return json(res, 500, {
       ok: false,
       message: "Gagal membuat license key."
