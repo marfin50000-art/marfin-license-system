@@ -49,16 +49,20 @@ export default async function handler(req, res) {
       });
     }
 
+    // Hanya key yang belum dicabut dan belum kedaluwarsa
+    // yang menghalangi perangkat mengambil key baru.
     const existing = await sql`
       SELECT id FROM license_keys
       WHERE device_id = ${deviceId}
+        AND revoked_at IS NULL
+        AND expires_at > NOW()
       LIMIT 1
     `;
 
     if (existing.length) {
       return json(res, 429, {
         ok: false,
-        message: "Perangkat ini sudah pernah mengambil key."
+        message: "Perangkat masih memiliki key aktif."
       });
     }
 
@@ -84,6 +88,7 @@ export default async function handler(req, res) {
     });
 
   } catch (error) {
+    console.error("GETKEY ERROR:", error);
     return json(res, 500, {
       ok: false,
       message: "Gagal membuat license key."
