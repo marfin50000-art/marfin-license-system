@@ -112,41 +112,47 @@ const app=document.getElementById("app");
 const bgMusic=document.getElementById("bgMusic");
 
 bgMusic.volume=0.5;
+let musicPlaying=false;
 
 function startMusic(){
- if(!bgMusic.paused) return;
- bgMusic.play().catch(()=>{
-  // Browser HP mungkin memblokir autoplay bersuara.
+ if(musicPlaying) return;
+
+ bgMusic.play().then(()=>{
+  musicPlaying=true;
+  document.removeEventListener("pointerdown",startMusic);
+  document.removeEventListener("keydown",startMusic);
+ }).catch(()=>{
+  // Jika autoplay diblokir browser,
+  // coba lagi saat ada interaksi pengguna.
  });
 }
 
 setTimeout(()=>{
  intro.classList.add("hide");
+
  setTimeout(()=>{
   intro.style.display="none";
   app.classList.add("show");
   startMusic();
  },700);
+
 },3000);
 
-// Coba lagi otomatis saat pengguna pertama kali menyentuh halaman.
-document.addEventListener("pointerdown",()=>{
- if(bgMusic.paused) startMusic();
-},{once:true});
-
-document.addEventListener("keydown",()=>{
- if(bgMusic.paused) startMusic();
-},{once:true});
+// Coba lagi jika browser memblokir autoplay.
+document.addEventListener("pointerdown",startMusic);
+document.addEventListener("keydown",startMusic);
 
 const btn=document.getElementById("get");
 const result=document.getElementById("result");
 
 function getDeviceId(){
  let id=localStorage.getItem("marfin_device_id");
+
  if(!id){
   id=crypto.randomUUID();
   localStorage.setItem("marfin_device_id",id);
  }
+
  return id;
 }
 
