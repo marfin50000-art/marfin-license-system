@@ -5,18 +5,67 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090707">
-<title>MARFIN VIP | GET LICENSE KEY</title>
+<title>MARFIN VIP</title>
+
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;min-height:100vh;padding:30px 17px;
+ margin:0;min-height:100vh;
+ background:#090707;color:white;
+ font-family:Arial,sans-serif;
+}
+.intro{
+ position:fixed;inset:0;z-index:10;
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;padding:25px;
+ background:
+ radial-gradient(ellipse at 50% 30%,#721515,transparent 55%),
+ #090707;
+ transition:opacity .7s,visibility .7s;
+}
+.intro.hide{opacity:0;visibility:hidden}
+.intro-content{width:100%;max-width:400px}
+.intro-logo{
+ width:95px;height:95px;margin:0 auto 25px;
  display:grid;place-items:center;
+ border:2px solid #ff4545;border-radius:25px;
+ background:linear-gradient(145deg,#501010,#160707);
+ color:#ff5555;font-size:43px;font-weight:900;
+ box-shadow:0 0 35px #ff222255;
+ animation:glow 2s infinite alternate;
+}
+@keyframes glow{
+ from{box-shadow:0 0 15px #ff222233}
+ to{box-shadow:0 0 45px #ff222288}
+}
+.intro h1{
+ margin:0;font-size:34px;letter-spacing:5px;
+}
+.intro p{
+ color:#d18b8b;font-size:11px;
+ letter-spacing:3px;line-height:1.8;
+ margin:14px 0 35px;
+}
+.start{
+ width:100%;padding:17px;
+ border:1px solid #ff6868;border-radius:12px;
+ background:linear-gradient(100deg,#ef2929,#a90909);
+ color:white;font-weight:900;letter-spacing:2px;
+ cursor:pointer;box-shadow:0 8px 30px #e11d1d44;
+}
+.intro small{
+ display:block;margin-top:25px;
+ color:#806565;font-size:10px;letter-spacing:2px;
+}
+.app{
+ display:none;min-height:100vh;padding:30px 17px;
+ place-items:center;
  background:
  radial-gradient(ellipse at 50% 0%,#651313 0%,transparent 48%),
  radial-gradient(ellipse at 100% 100%,#300909,transparent 45%),
  #090707;
- color:#fff;font-family:Arial,sans-serif
 }
+.app.show{display:grid}
 .wrap{width:100%;max-width:440px}
 .brand{text-align:center;margin-bottom:25px}
 .logo{
@@ -27,7 +76,7 @@ body{
  color:#ff5555;font-size:31px;font-weight:900;
  box-shadow:0 0 30px #ff202044
 }
-h1{font-size:29px;letter-spacing:4px;margin:0}
+.brand h1{font-size:29px;letter-spacing:4px;margin:0}
 .brand p{font-size:10px;letter-spacing:3px;color:#d38b8b}
 .stats{
  display:grid;grid-template-columns:repeat(3,1fr);
@@ -53,7 +102,7 @@ h1{font-size:29px;letter-spacing:4px;margin:0}
 }
 h2{font-size:20px;margin:0;letter-spacing:1px}
 .sub{font-size:13px;color:#bca5a5;line-height:1.7;margin:12px 0 23px}
-button{
+button.action{
  width:100%;padding:16px;margin-top:16px;
  border:1px solid #ff6868;border-radius:11px;
  background:linear-gradient(100deg,#ef2929,#a90909);
@@ -76,14 +125,27 @@ button:disabled{opacity:.5;cursor:wait}
  overflow-wrap:anywhere;font-size:13px
 }
 .key{color:#ff7070;font-weight:bold;margin:12px 0;font-size:15px}
-.copy{background:#381414;border:1px solid #8e3939}
+.copy{background:#381414!important;border:1px solid #8e3939!important}
 .foot{text-align:center;margin-top:23px;color:#826767;font-size:10px;letter-spacing:1.5px}
 .admin{text-align:center;margin-top:17px}
 .admin a{color:#bd7777;text-decoration:none;font-size:11px;letter-spacing:2px}
 </style>
 </head>
+
 <body>
-<main class="wrap">
+
+<section class="intro" id="intro">
+ <div class="intro-content">
+  <div class="intro-logo">M</div>
+  <h1>MARFIN VIP</h1>
+  <p>WELCOME TO PREMIUM LICENSE SYSTEM</p>
+  <button class="start" id="start">GET STARTED</button>
+  <small>SECURED BY MARFIN VIP</small>
+ </div>
+</section>
+
+<main class="app" id="app">
+<div class="wrap">
 
 <header class="brand">
  <div class="logo">M</div>
@@ -108,7 +170,7 @@ button:disabled{opacity:.5;cursor:wait}
   Your license is valid for 24 hours.
  </p>
 
- <button id="get">GET LICENSE KEY</button>
+ <button class="action" id="get">GET LICENSE KEY</button>
 
  <div id="result" class="result" role="status"></div>
 
@@ -123,9 +185,21 @@ button:disabled{opacity:.5;cursor:wait}
  <a href="/admin.html">ADMIN PANEL</a>
 </div>
 
+</div>
 </main>
 
 <script>
+const intro=document.getElementById("intro");
+const app=document.getElementById("app");
+
+document.getElementById("start").addEventListener("click",()=>{
+ intro.classList.add("hide");
+ setTimeout(()=>{
+  intro.style.display="none";
+  app.classList.add("show");
+ },700);
+});
+
 const btn=document.getElementById("get");
 const result=document.getElementById("result");
 
@@ -148,9 +222,7 @@ btn.addEventListener("click",async()=>{
   const response=await fetch("/api/getkey",{
    method:"POST",
    headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({
-    deviceId:getDeviceId()
-   })
+   body:JSON.stringify({deviceId:getDeviceId()})
   });
 
   const data=await response.json();
@@ -173,7 +245,7 @@ btn.addEventListener("click",async()=>{
   expiry.textContent="Expires: "+new Date(data.expiresAt).toLocaleString("id-ID");
 
   const copy=document.createElement("button");
-  copy.className="copy";
+  copy.className="action copy";
   copy.textContent="COPY LICENSE KEY";
 
   copy.onclick=async()=>{
@@ -195,5 +267,6 @@ btn.addEventListener("click",async()=>{
  }
 });
 </script>
+
 </body>
 </html>
