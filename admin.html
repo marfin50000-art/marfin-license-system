@@ -1,29 +1,330 @@
-<!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080808"><title>MARFIN VIP — ADMIN</title>
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090707">
+<title>MARFIN VIP — ADMIN</title>
 <style>
-:root{color-scheme:dark;--bg:#080611;--panel:#120e1e;--line:#33264c;--white:#f7f4ff;--muted:#a99dbb;--purple:#a78bfa}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#35205f 0,transparent 45%),var(--bg);color:var(--white);font:14px Inter,system-ui,Arial,sans-serif;padding:22px;min-height:100vh}.wrap{max-width:980px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0 26px;padding:18px 20px;border:1px solid #493568;border-radius:18px;background:linear-gradient(110deg,#1b1430,#100c1b);box-shadow:0 12px 36px #0006}.top h1{font-size:21px;letter-spacing:2px;margin:0}.tag{color:#c1a9f3;font-size:11px;letter-spacing:2px}.panel{background:linear-gradient(145deg,#171126,#100c19);border:1px solid var(--line);border-radius:19px;padding:21px;margin-bottom:17px;box-shadow:0 14px 38px #0005}h2{font-size:16px;letter-spacing:1px;margin:0 0 17px;color:#e8dcff}label{display:block;color:#c3b5d8;font-size:11px;font-weight:700;letter-spacing:1.2px;margin:11px 0 8px}input,select{width:100%;padding:14px;border:1px solid #493568;border-radius:12px;background:#090712;color:#fff;outline:none}input:focus,select:focus{border-color:#a78bfa;box-shadow:0 0 0 3px #8b5cf626}button{padding:12px 16px;border:1px solid #c4a8ff;border-radius:11px;background:linear-gradient(100deg,#a78bfa,#7c3aed);color:#10091f;font-weight:900;letter-spacing:.4px;cursor:pointer;margin:9px 7px 0 0;box-shadow:0 7px 20px #7c3aed28}button.secondary{background:#211832;color:#e8dcff;border-color:#594477;box-shadow:none}button.danger{background:#351525;color:#ffb9d1;border-color:#8d4262;box-shadow:none}.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.status{padding:13px 15px;border-radius:12px;background:#0d0a16;border:1px solid #3d2d58;color:#d6c8ed;margin:12px 0;white-space:pre-wrap}.keybox{word-break:break-all;background:#0b0813;border:1px dashed #8b5cf6;padding:15px;border-radius:13px;margin-top:14px;color:#e8dcff}.tablewrap{overflow:auto;border:1px solid #33264c;border-radius:12px;margin-top:13px}table{width:100%;border-collapse:collapse;min-width:620px;background:#0e0a18}th,td{text-align:left;padding:13px;border-bottom:1px solid #2b203f;font-size:12px}th{color:#c5b2e8;background:#19122a;letter-spacing:.8px}td{color:#e5dcef}.muted{color:#a99dbb}.hidden{display:none}@media(max-width:600px){body{padding:13px}.row{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column;padding:17px}.panel{padding:17px}.top h1{font-size:18px}}
-</style></head><body><main class="wrap">
-<header class="top"><h1>MARFIN VIP / ADMIN</h1><span class="tag">KEY CONTROL CENTER</span></header>
-<section class="panel" id="login"><h2>ADMIN LOGIN</h2><label>ADMIN TOKEN</label><input id="token" type="password" autocomplete="off" placeholder="Masukkan ADMIN_TOKEN"><button id="loginBtn">MASUK</button><div id="loginMsg" class="status">Token admin hanya disimpan sementara di tab ini.</div></section>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:18px;min-height:100vh;
+ background:radial-gradient(ellipse at top,#481010,transparent 48%),#090707;
+ color:white;font-family:Arial,sans-serif
+}
+.wrap{max-width:950px;margin:auto}
+header{
+ padding:22px;border:1px solid #692626;border-radius:17px;
+ background:linear-gradient(120deg,#281010,#100909);
+ margin:12px 0 20px;box-shadow:0 10px 35px #0008
+}
+header h1{font-size:21px;letter-spacing:3px;margin:0}
+header p{font-size:10px;letter-spacing:3px;color:#ff7777}
+.panel{
+ padding:21px;margin-bottom:17px;border:1px solid #572626;
+ border-radius:17px;background:linear-gradient(145deg,#211010,#100909);
+ box-shadow:0 12px 35px #0007
+}
+h2{font-size:16px;letter-spacing:1.5px;margin:0 0 18px}
+label{display:block;margin:12px 0 8px;font-size:11px;color:#e5aaaa}
+input,select{
+ width:100%;padding:14px;border:1px solid #683333;
+ border-radius:10px;background:#100909;color:white;outline:none
+}
+input:focus,select:focus{border-color:#ff4545}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+button{
+ padding:13px 17px;margin:10px 6px 0 0;border:1px solid #ff6565;
+ border-radius:10px;background:linear-gradient(100deg,#ed3030,#a50b0b);
+ color:white;font-weight:bold;cursor:pointer
+}
+button:disabled{opacity:.5}
+.secondary{background:#251010;border-color:#713333}
+.danger{background:#351010;border-color:#a43b3b}
+.status{
+ padding:14px;border:1px solid #512626;border-radius:10px;
+ background:#100909;color:#ffb1b1;margin-top:12px
+}
+.keybox{
+ padding:16px;margin-top:15px;border:1px dashed #ff5555;
+ border-radius:12px;background:#100909;overflow-wrap:anywhere
+}
+.keytext{color:#ff7777;font-weight:bold;margin:13px 0}
+.tablewrap{overflow-x:auto;margin-top:15px;border:1px solid #512626;border-radius:10px}
+table{width:100%;min-width:650px;border-collapse:collapse}
+th,td{padding:13px;text-align:left;font-size:12px;border-bottom:1px solid #382020}
+th{background:#271010;color:#ff9999}
+td{color:#eee}
+.hidden{display:none}
+small{color:#d49b9b}
+footer{text-align:center;color:#886565;font-size:10px;margin:25px 0}
+@media(max-width:600px){
+ body{padding:12px}
+ .row{grid-template-columns:1fr}
+ .panel{padding:16px}
+ header h1{font-size:18px}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<header>
+ <h1>MARFIN VIP / ADMIN</h1>
+ <p>KEY CONTROL CENTER • VERSION 2.0</p>
+</header>
+
+<section class="panel" id="login">
+ <h2>ADMIN LOGIN</h2>
+ <label>ADMIN TOKEN</label>
+ <input id="token" type="password" placeholder="Masukkan ADMIN_TOKEN" autocomplete="off">
+ <button id="loginBtn">MASUK PANEL</button>
+ <div id="loginMsg" class="status">Silakan login menggunakan token admin.</div>
+</section>
+
 <div id="dashboard" class="hidden">
-<section class="panel"><h2>BUAT LICENSE KEY</h2><div class="row"><div><label>DURASI</label><select id="duration"><option value="3600">1 Jam</option><option value="7200">2 Jam</option><script>for(let i=1;i<=30;i++)document.write(`<option value="${i*86400}">${i} Hari</option>`)</script></select></div><div><label>CATATAN (OPSIONAL)</label><input id="note" maxlength="120" placeholder="Nama pembeli / keterangan"></div></div><button id="create">BUAT KEY</button><div id="newKey" class="keybox hidden"></div></section>
-<section class="panel"><h2>MAINTENANCE</h2><div id="maintenanceStatus" class="status">Memuat status...</div><button id="maintenance" class="secondary">UBAH STATUS</button></section>
-<section class="panel"><h2>DAFTAR KEY</h2><button id="refresh" class="secondary">REFRESH</button><div class="tablewrap"><table><thead><tr><th>ID</th><th>KEY</th><th>DURASI</th><th>KEDALUWARSA</th><th>STATUS</th><th>AKSI</th></tr></thead><tbody id="keys"><tr><td colspan="6" class="muted">Belum dimuat.</td></tr></tbody></table></div></section>
-<button id="logout" class="secondary">KELUAR</button></div>
-</main><script>
-let adminToken="",maintenanceOn=false;
-const $=s=>document.querySelector(s),msg=t=>$("#loginMsg").textContent=t;
-async function api(method="GET",body){const r=await fetch("/api/admin",{method,headers:{"Content-Type":"application/json","Authorization":"Bearer "+adminToken},body:body?JSON.stringify(body):undefined});const d=await r.json();if(!r.ok)throw Error(d.message||"Permintaan gagal");return d}
-function showDate(v){return new Date(v).toLocaleString("id-ID")}
-async function load(){const d=await api();maintenanceOn=d.maintenance;$("#maintenanceStatus").textContent=maintenanceOn?"MAINTENANCE AKTIF":"SISTEM NORMAL";$("#maintenance").textContent=maintenanceOn?"MATIKAN MAINTENANCE":"AKTIFKAN MAINTENANCE";
-$("#keys").innerHTML=d.keys.map(k=>{const status=k.revoked_at?"DICABUT":new Date(k.expires_at)<=new Date()?"EXPIRED":"AKTIF";return `<tr><td>${k.id}</td><td>${esc(k.key_prefix)}…</td><td>${duration(k.duration_seconds)}</td><td>${showDate(k.expires_at)}</td><td>${status}</td><td>${status==="AKTIF"?`<button class="danger" data-revoke="${k.id}">CABUT</button>`:"—"}</td></tr>`}).join("")||'<tr><td colspan="6">Belum ada key.</td></tr>';
-document.querySelectorAll("[data-revoke]").forEach(b=>b.onclick=async()=>{if(!confirm("Cabut key ini?"))return;try{await api("POST",{action:"revoke",id:Number(b.dataset.revoke)});await load()}catch(e){alert(e.message)}})}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function duration(s){return s%86400===0?(s/86400)+" hari":(s/3600)+" jam"}
-$("#loginBtn").onclick=async()=>{adminToken=$("#token").value.trim();try{await load();$("#login").classList.add("hidden");$("#dashboard").classList.remove("hidden")}catch(e){adminToken="";msg(e.message)}};
-$("#create").onclick=async()=>{try{const d=await api("POST",{action:"create",durationSeconds:Number($("#duration").value),note:$("#note").value});$("#newKey").classList.remove("hidden");$("#newKey").innerHTML="<b>KEY BARU — SIMPAN SEKARANG</b><p>"+esc(d.key)+"</p><small>Kedaluwarsa: "+showDate(d.expiresAt)+"</small><br><button id='copy'>SALIN KEY</button>";$("#copy").onclick=()=>navigator.clipboard.writeText(d.key).then(()=>alert("Key disalin."));$("#note").value="";await load()}catch(e){alert(e.message)}};
-$("#maintenance").onclick=async()=>{try{await api("POST",{action:"maintenance",enabled:!maintenanceOn});await load()}catch(e){alert(e.message)}};
-$("#refresh").onclick=()=>load().catch(e=>alert(e.message));
-$("#logout").onclick=()=>{adminToken="";$("#dashboard").classList.add("hidden");$("#login").classList.remove("hidden");$("#token").value=""};
-</script></body></html>
+
+<section class="panel">
+ <h2>BUAT LICENSE KEY</h2>
+ <div class="row">
+  <div>
+   <label>DURASI KEY</label>
+   <select id="duration">
+    <option value="3600">1 Jam</option>
+    <option value="7200">2 Jam</option>
+    <script>
+    for(let i=1;i<=30;i++){
+     document.write(`<option value="${i*86400}">${i} Hari</option>`);
+    }
+    </script>
+   </select>
+  </div>
+  <div>
+   <label>CATATAN</label>
+   <input id="note" maxlength="120" placeholder="Nama / keterangan">
+  </div>
+ </div>
+ <button id="create">BUAT LICENSE KEY</button>
+ <div id="newKey" class="keybox hidden"></div>
+</section>
+
+<section class="panel">
+ <h2>SYSTEM MAINTENANCE</h2>
+ <div id="maintenanceStatus" class="status">Memuat...</div>
+ <button id="maintenance" class="secondary">UBAH STATUS</button>
+</section>
+
+<section class="panel">
+ <h2>DAFTAR LICENSE KEY</h2>
+ <button id="refresh" class="secondary">REFRESH DATA</button>
+ <div class="tablewrap">
+  <table>
+   <thead>
+    <tr>
+     <th>ID</th>
+     <th>KEY</th>
+     <th>DURASI</th>
+     <th>KEDALUWARSA</th>
+     <th>STATUS</th>
+     <th>AKSI</th>
+    </tr>
+   </thead>
+   <tbody id="keys">
+    <tr><td colspan="6">Belum dimuat.</td></tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<button id="logout" class="secondary">KELUAR</button>
+</div>
+<footer>SECURED BY MARFIN VIP</footer>
+</main>
+
+<script>
+let adminToken="";
+let maintenanceOn=false;
+
+const $=id=>document.getElementById(id);
+
+async function api(method="GET",body){
+ const response=await fetch("/api/admin",{
+  method,
+  headers:{
+   "Content-Type":"application/json",
+   "Authorization":"Bearer "+adminToken
+  },
+  body:body?JSON.stringify(body):undefined
+ });
+
+ const data=await response.json();
+
+ if(!response.ok){
+  throw new Error(data.message||"Permintaan gagal.");
+ }
+
+ return data;
+}
+
+function esc(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
+}
+
+function showDate(value){
+ return new Date(value).toLocaleString("id-ID");
+}
+
+function duration(seconds){
+ return seconds%86400===0
+  ?seconds/86400+" hari"
+  :seconds/3600+" jam";
+}
+
+async function load(){
+ const data=await api();
+
+ maintenanceOn=data.maintenance;
+
+ $("maintenanceStatus").textContent=
+  maintenanceOn?"MAINTENANCE AKTIF":"SISTEM NORMAL";
+
+ $("maintenance").textContent=
+  maintenanceOn?"MATIKAN MAINTENANCE":"AKTIFKAN MAINTENANCE";
+
+ $("keys").innerHTML=data.keys.map(key=>{
+  const status=key.revoked_at
+   ?"DICABUT"
+   :new Date(key.expires_at)<=new Date()
+   ?"EXPIRED":"AKTIF";
+
+  return `
+   <tr>
+    <td>${key.id}</td>
+    <td>${esc(key.key_prefix)}...</td>
+    <td>${duration(key.duration_seconds)}</td>
+    <td>${showDate(key.expires_at)}</td>
+    <td>${status}</td>
+    <td>
+     ${status==="AKTIF"
+      ?`<button class="danger" data-revoke="${key.id}">CABUT</button>`
+      :"—"}
+    </td>
+   </tr>
+  `;
+ }).join("")||'<tr><td colspan="6">Belum ada key.</td></tr>';
+
+ document.querySelectorAll("[data-revoke]").forEach(button=>{
+  button.onclick=async()=>{
+   if(!confirm("Yakin ingin mencabut key ini?"))return;
+
+   try{
+    await api("POST",{
+     action:"revoke",
+     id:Number(button.dataset.revoke)
+    });
+    await load();
+   }catch(error){
+    alert(error.message);
+   }
+  };
+ });
+}
+
+$("loginBtn").onclick=async()=>{
+ adminToken=$("token").value.trim();
+
+ if(!adminToken){
+  $("loginMsg").textContent="Token admin wajib diisi.";
+  return;
+ }
+
+ try{
+  await load();
+  $("login").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+ }catch(error){
+  adminToken="";
+  $("loginMsg").textContent=error.message;
+ }
+};
+
+$("create").onclick=async()=>{
+ const button=$("create");
+ button.disabled=true;
+
+ try{
+  const data=await api("POST",{
+   action:"create",
+   durationSeconds:Number($("duration").value),
+   note:$("note").value
+  });
+
+  $("newKey").classList.remove("hidden");
+  $("newKey").replaceChildren();
+
+  const heading=document.createElement("b");
+  heading.textContent="KEY BARU BERHASIL DIBUAT";
+
+  const key=document.createElement("div");
+  key.className="keytext";
+  key.textContent=data.key;
+
+  const expiry=document.createElement("small");
+  expiry.textContent="Kedaluwarsa: "+showDate(data.expiresAt);
+
+  const copy=document.createElement("button");
+  copy.textContent="SALIN KEY";
+  copy.onclick=async()=>{
+   try{
+    await navigator.clipboard.writeText(data.key);
+    copy.textContent="BERHASIL DISALIN";
+   }catch{
+    alert("Gagal menyalin. Silakan salin key secara manual.");
+   }
+  };
+
+  $("newKey").append(heading,key,expiry,document.createElement("br"),copy);
+
+  $("note").value="";
+  await load();
+
+ }catch(error){
+  alert(error.message);
+ }finally{
+  button.disabled=false;
+ }
+};
+
+$("maintenance").onclick=async()=>{
+ try{
+  await api("POST",{
+   action:"maintenance",
+   enabled:!maintenanceOn
+  });
+  await load();
+ }catch(error){
+  alert(error.message);
+ }
+};
+
+$("refresh").onclick=()=>{
+ load().catch(error=>alert(error.message));
+};
+
+$("logout").onclick=()=>{
+ adminToken="";
+ $("dashboard").classList.add("hidden");
+ $("login").classList.remove("hidden");
+ $("token").value="";
+ $("loginMsg").textContent="Silakan login kembali.";
+};
+</script>
+</body>
+</html>
