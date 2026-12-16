@@ -34,7 +34,15 @@ export default async function handler(req, res) {
       SELECT maintenance FROM settings WHERE id = 1
     `;
 
-    if (settings?.maintenance) {
+    if (!settings) {
+      return json(res, 503, {
+        ok: false,
+        valid: false,
+        message: "Pengaturan sistem belum tersedia."
+      });
+    }
+
+    if (settings.maintenance) {
       return json(res, 503, {
         ok: false,
         valid: false,
@@ -46,11 +54,7 @@ export default async function handler(req, res) {
     const keyHash = hashKey(key.trim().toUpperCase());
 
     const rows = await sql`
-      SELECT
-        key_prefix,
-        created_at,
-        expires_at,
-        revoked_at
+      SELECT expires_at, revoked_at
       FROM license_keys
       WHERE key_hash = ${keyHash}
       LIMIT 1
@@ -74,14 +78,11 @@ export default async function handler(req, res) {
       });
     }
 
-    const [active] = await sql`
-      SELECT
-        (expires_at > NOW()) AS active
-      FROM license_keys
-      WHERE key_hash = ${keyHash}
+    const [status] = await sql`
+      SELECT (${item.expires_at} > NOW()) AS active
     `;
 
-    if (!active?.active) {
+    if (!status.active) {
       return json(res, 200, {
         ok: true,
         valid: false,
