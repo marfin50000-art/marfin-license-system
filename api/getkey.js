@@ -45,41 +45,57 @@ export default async function handler(req, res) {
       });
     }
 
-    const existing = await sql`
-      SELECT id FROM license_keys
-      WHERE device_id = ${deviceId}
-        AND revoked_at IS NULL
-        AND expires_at > NOW()
+    const key = generateKey();
+    const keyHash = hashKey(key);
+
+    const rows = await sql`
+      WITH device_lock AS MATERIALIZED (
+        SELECT pg_advisory_xact_lock(
+          hashtextextended(${deviceId}, 0)
+        )
+      ),
+      existing AS MATERIALIZED (
+        SELECT id
+        FROM license_keys, device_lock
+        WHERE device_id = ${deviceId}
+          AND revoked_at IS NULL
+          AND expires_at > NOW()
+        LIMIT 1
+      ),
+      inserted AS (
+        INSERT INTO license_keys (
+          key_hash,
+          key_prefix,
+          duration_seconds,
+          expires_at,
+          device_id
+        )
+        SELECT
+          ${keyHash},
+          ${key.slice(0, 15)},
+          ${DURATION},
+          NOW() + INTERVAL '24 hours',
+          ${deviceId}
+        WHERE NOT EXISTS (SELECT 1 FROM existing)
+        RETURNING id, expires_at
+      )
+      SELECT id, expires_at, TRUE AS created
+      FROM inserted
+
+      UNION ALL
+
+      SELECT id, NULL::timestamptz, FALSE AS created
+      FROM existing
+
       LIMIT 1
     `;
 
-    if (existing.length > 0) {
+    if (!rows.length || !rows[0].created) {
       return json(res, 429, {
         ok: false,
         message: "Perangkat ini masih memiliki key aktif."
       });
     }
-
-    const key = generateKey();
-    const keyHash = hashKey(key);
-
-    const rows = await sql`
-      INSERT INTO license_keys (
-        key_hash,
-        key_prefix,
-        duration_seconds,
-        expires_at,
-        device_id
-      )
-      VALUES (
-        ${keyHash},
-        ${key.slice(0, 15)},
-        ${DURATION},
-        NOW() + INTERVAL '24 hours',
-        ${deviceId}
-      )
-      RETURNING id, expires_at
-    `;
 
     return json(res, 201, {
       ok: true,
