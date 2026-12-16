@@ -4,7 +4,7 @@ import {
   readBody, hashKey, generateKey
 } from "./_db.js";
 
-const DURATION = 86400; // 24 jam
+const DURATION = 86400;
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
@@ -31,7 +31,14 @@ export default async function handler(req, res) {
       SELECT maintenance FROM settings WHERE id = 1
     `;
 
-    if (settings?.maintenance) {
+    if (!settings) {
+      return json(res, 503, {
+        ok: false,
+        message: "Pengaturan sistem belum tersedia."
+      });
+    }
+
+    if (settings.maintenance) {
       return json(res, 503, {
         ok: false,
         message: "Sistem sedang maintenance."
@@ -46,7 +53,7 @@ export default async function handler(req, res) {
       LIMIT 1
     `;
 
-    if (existing.length) {
+    if (existing.length > 0) {
       return json(res, 429, {
         ok: false,
         message: "Perangkat ini masih memiliki key aktif."
@@ -57,13 +64,20 @@ export default async function handler(req, res) {
     const keyHash = hashKey(key);
 
     const rows = await sql`
-      INSERT INTO license_keys
-        (key_hash, key_prefix, duration_seconds,
-         expires_at, device_id)
-      VALUES
-        (${keyHash}, ${key.slice(0, 15)}, ${DURATION},
-         NOW() + (${DURATION} * INTERVAL '1 second'),
-         ${deviceId})
+      INSERT INTO license_keys (
+        key_hash,
+        key_prefix,
+        duration_seconds,
+        expires_at,
+        device_id
+      )
+      VALUES (
+        ${keyHash},
+        ${key.slice(0, 15)},
+        ${DURATION},
+        NOW() + INTERVAL '24 hours',
+        ${deviceId}
+      )
       RETURNING id, expires_at
     `;
 
