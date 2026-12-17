@@ -56,14 +56,20 @@ export function requireAdmin(req, res) {
 }
 
 export function hashKey(key) {
-  const secret = process.env.KEY_SECRET;
+  const secret =
+    process.env.KEY_SECRET ||
+    process.env.TOKEN_SECRET;
 
   if (!secret) {
-    throw new Error("KEY_SECRET belum diatur di Vercel.");
+    throw new Error(
+      "KEY_SECRET atau TOKEN_SECRET belum diatur di Vercel."
+    );
   }
 
+  const normalizedKey = String(key).trim().toUpperCase();
+
   return createHash("sha256")
-    .update(`${secret}:${key}`)
+    .update(`${secret}:${normalizedKey}`)
     .digest("hex");
 }
 
