@@ -31,6 +31,7 @@ export default async function handler(req, res) {
   }
 
   const secret = process.env.TELEGRAM_WEBHOOK_SECRET;
+
   if (
     secret &&
     req.headers["x-telegram-bot-api-secret-token"] !== secret
@@ -60,14 +61,18 @@ export default async function handler(req, res) {
       await send(
         chatId,
         isAdmin
-          ? "MARFIN MODZ KEY SYSTEM\nPerintah admin:\n/gen 1 [catatan] — key 1 hari\n/gen 7 [catatan] — key 7 hari\n/gen 30 [catatan] — key 30 hari\n/list — 10 key terbaru\n/status — status sistem"
+          ? "MARFIN MODZ KEY SYSTEM\nPerintah admin:\n/gen 1 [catatan] — key 1 hari\n/gen 7 [catatan] — key 7 hari\n/gen 30 [catatan] — key 30 hari\n/list — 10 key terbaru\n/status — status sistem\n/revoke ID — cabut key"
           : "Selamat datang di MARFIN MODZ KEY SYSTEM.\nUntuk meminta license key, hubungi admin MARFIN MODZ.\nKey tersedia 1 hari, 7 hari, dan 30 hari."
       );
+
       return json(res, 200, { ok: true });
     }
 
     if (!isAdmin) {
-      await send(chatId, "Perintah ini hanya untuk admin. Hubungi admin MARFIN MODZ untuk meminta key.");
+      await send(
+        chatId,
+        "Perintah ini hanya untuk admin. Hubungi admin MARFIN MODZ untuk meminta key."
+      );
       return json(res, 200, { ok: true });
     }
 
@@ -101,14 +106,17 @@ export default async function handler(req, res) {
         chatId,
         `KEY BERHASIL DIBUAT\n${key}\nDurasi: ${days} hari\nKedaluwarsa: ${new Date(rows[0].expires_at).toLocaleString("id-ID")}\nID: ${rows[0].id}`
       );
+
       return json(res, 200, { ok: true });
     }
 
     if (text === "/status") {
       const sql = getSql();
+
       const [settings] = await sql`
         SELECT maintenance FROM settings WHERE id = 1
       `;
+
       const [count] = await sql`
         SELECT COUNT(*)::int AS total
         FROM license_keys
@@ -119,11 +127,13 @@ export default async function handler(req, res) {
         chatId,
         `MARFIN MODZ KEY SYSTEM\nMaintenance: ${settings?.maintenance ? "ON" : "OFF"}\nKey aktif: ${count?.total ?? 0}`
       );
+
       return json(res, 200, { ok: true });
     }
 
     if (text === "/list") {
       const sql = getSql();
+
       const rows = await sql`
         SELECT id, key_prefix, duration_seconds, expires_at, revoked_at
         FROM license_keys
@@ -142,12 +152,44 @@ export default async function handler(req, res) {
           }`
       );
 
-      await send(chatId, "10 KEY TERBARU\n" + (lines.join("\n") || "Belum ada key."));
+      await send(
+        chatId,
+        "10 KEY TERBARU\n" + (lines.join("\n") || "Belum ada key.")
+      );
+
+      return json(res, 200, { ok: true });
+    }
+
+    if (text.startsWith("/revoke")) {
+      const parts = text.split(/\s+/);
+      const id = Number(parts[1]);
+
+      if (!Number.isInteger(id) || id <= 0) {
+        await send(chatId, "Format: /revoke ID\nContoh: /revoke 16");
+        return json(res, 200, { ok: true });
+      }
+
+      const sql = getSql();
+
+      const rows = await sql`
+        UPDATE license_keys
+        SET revoked_at = NOW()
+        WHERE id = ${id} AND revoked_at IS NULL
+        RETURNING id
+      `;
+
+      if (rows.length > 0) {
+        await send(chatId, `KEY ID ${id} BERHASIL DICABUT`);
+      } else {
+        await send(chatId, `Key ID ${id} tidak ditemukan atau sudah dicabut.`);
+      }
+
       return json(res, 200, { ok: true });
     }
 
     await send(chatId, "Perintah tidak dikenal. Ketik /help.");
     return json(res, 200, { ok: true });
+
   } catch (error) {
     console.error("TELEGRAM BOT ERROR:", error);
     return json(res, 200, { ok: false, message: "Bot error." });
