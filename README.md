@@ -40,3 +40,28 @@ Masuk admin dengan nilai `ADMIN_TOKEN`.
 - Endpoint verifikasi ini cocok sebagai backend dasar. Aplikasi/skrip yang memakai key harus memanggil `/api/verify` melalui HTTPS dan memeriksa `valid: true`.
 - Untuk produksi dengan trafik besar, tambahkan rate limiting, audit log, dan pembatasan percobaan verifikasi.
 - Jangan pernah menaruh `ADMIN_TOKEN`, `KEY_SECRET`, atau `DATABASE_URL` di kode frontend.
+
+## Telegram Bot — MARFIN MODZ KEY SYSTEM
+
+Tambahan endpoint bot: `POST /api/telegram` (set sebagai webhook Telegram).
+
+Tambahkan Environment Variables di Vercel:
+- `TELEGRAM_BOT_TOKEN` — token bot dari BotFather (jangan masukkan ke HTML atau APK).
+- `ADMIN_TELEGRAM_ID` — Telegram user ID admin (default kode ini `8348211996`).
+- `TELEGRAM_WEBHOOK_SECRET` — string rahasia acak untuk melindungi webhook.
+- Variabel lama tetap diperlukan: `DATABASE_URL`, `KEY_SECRET`, `ADMIN_TOKEN`.
+
+Perintah bot:
+- `/start` atau `/help` — bantuan.
+- `/gen 1 catatan` — buat key 1 hari.
+- `/gen 7 catatan` — buat key 7 hari.
+- `/gen 30 catatan` — buat key 30 hari.
+- `/list` — 10 key terbaru beserta status ringkas.
+- `/status` — status maintenance dan jumlah key aktif.
+
+Hanya Telegram user ID admin yang bisa menjalankan perintah admin. Pengguna lain mendapat arahan menghubungi admin untuk meminta key. Panel web dan API lama tetap dipertahankan.
+
+Set webhook setelah deploy (ganti URL dan token dengan milik sendiri):
+`https://api.telegram.org/bot<TOKEN>/setWebhook?url=https://<DOMAIN-VERCEL>/api/telegram&secret_token=<WEBHOOK_SECRET>`
+
+Setelah itu tes dengan mengirim `/start` dan `/gen 1 tes` ke bot. Jangan membagikan token bot, ADMIN_TOKEN, DATABASE_URL, atau KEY_SECRET.
