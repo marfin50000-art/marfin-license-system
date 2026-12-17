@@ -1,4 +1,3 @@
-
 import { getSql, json, generateKey, hashKey } from "./_db.js";
 
 const DAY = 86400;
@@ -58,19 +57,17 @@ export default async function handler(req, res) {
     const isAdmin = userId === adminId;
 
     if (text === "/start" || text === "/help") {
-      return await send(
+      await send(
         chatId,
         isAdmin
           ? "MARFIN MODZ KEY SYSTEM\nPerintah admin:\n/gen 1 [catatan] — key 1 hari\n/gen 7 [catatan] — key 7 hari\n/gen 30 [catatan] — key 30 hari\n/list — 10 key terbaru\n/status — status sistem"
           : "Selamat datang di MARFIN MODZ KEY SYSTEM.\nUntuk meminta license key, hubungi admin MARFIN MODZ.\nKey tersedia 1 hari, 7 hari, dan 30 hari."
       );
+      return json(res, 200, { ok: true });
     }
 
     if (!isAdmin) {
-      await send(
-        chatId,
-        "Perintah ini hanya untuk admin. Hubungi admin MARFIN MODZ untuk meminta key."
-      );
+      await send(chatId, "Perintah ini hanya untuk admin. Hubungi admin MARFIN MODZ untuk meminta key.");
       return json(res, 200, { ok: true });
     }
 
@@ -104,7 +101,6 @@ export default async function handler(req, res) {
         chatId,
         `KEY BERHASIL DIBUAT\n${key}\nDurasi: ${days} hari\nKedaluwarsa: ${new Date(rows[0].expires_at).toLocaleString("id-ID")}\nID: ${rows[0].id}`
       );
-
       return json(res, 200, { ok: true });
     }
 
@@ -123,7 +119,6 @@ export default async function handler(req, res) {
         chatId,
         `MARFIN MODZ KEY SYSTEM\nMaintenance: ${settings?.maintenance ? "ON" : "OFF"}\nKey aktif: ${count?.total ?? 0}`
       );
-
       return json(res, 200, { ok: true });
     }
 
