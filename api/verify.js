@@ -1,4 +1,3 @@
-
 import {
   getSql,
   json,
@@ -15,6 +14,7 @@ export default async function handler(req, res) {
   try {
     const body = readBody(req);
     const key = body.key;
+    const deviceId = body.deviceId;
 
     if (
       typeof key !== "string" ||
@@ -24,6 +24,17 @@ export default async function handler(req, res) {
         ok: false,
         valid: false,
         message: "Key harus terdiri dari 10 digit angka."
+      });
+    }
+
+    if (
+      typeof deviceId !== "string" ||
+      !/^[a-zA-Z0-9-]{20,100}$/.test(deviceId)
+    ) {
+      return json(res, 400, {
+        ok: false,
+        valid: false,
+        message: "ID perangkat tidak valid."
       });
     }
 
@@ -44,7 +55,7 @@ export default async function handler(req, res) {
     const keyHash = hashKey(key.trim());
 
     const rows = await sql`
-      SELECT expires_at, revoked_at
+      SELECT expires_at, revoked_at, device_id
       FROM license_keys
       WHERE key_hash = ${keyHash}
       LIMIT 1
@@ -65,6 +76,14 @@ export default async function handler(req, res) {
         ok: true,
         valid: false,
         message: "License key sudah dicabut."
+      });
+    }
+
+    if (item.device_id !== deviceId) {
+      return json(res, 200, {
+        ok: true,
+        valid: false,
+        message: "License key terikat ke perangkat lain."
       });
     }
 
