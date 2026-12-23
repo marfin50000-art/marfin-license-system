@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -6,7 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090707">
 <title>MARFIN VIP — ADMIN CONTROL</title>
-
 <style>
 *{box-sizing:border-box}
 body{
@@ -14,13 +12,11 @@ body{
  background:radial-gradient(ellipse at top,#501010,transparent 50%),#090707;
  color:#fff;font-family:Arial,sans-serif
 }
-.wrap{max-width:950px;margin:auto}
+.wrap{max-width:1100px;margin:auto}
 header,.panel{
- border:1px solid #642727;
- border-radius:17px;
+ border:1px solid #642727;border-radius:17px;
  background:linear-gradient(145deg,#251010,#100909);
- box-shadow:0 12px 35px #0008;
- padding:21px;margin:15px 0
+ box-shadow:0 12px 35px #0008;padding:21px;margin:15px 0
 }
 header h1{font-size:22px;letter-spacing:3px;margin:0}
 header p{font-size:10px;letter-spacing:3px;color:#ff7777}
@@ -30,7 +26,6 @@ input{
  width:100%;padding:14px;border:1px solid #683333;
  border-radius:10px;background:#100909;color:white;outline:none
 }
-input:focus{border-color:#ff4545}
 button{
  padding:13px 17px;margin:10px 5px 0 0;
  border:1px solid #ff6565;border-radius:10px;
@@ -48,30 +43,36 @@ button:disabled{opacity:.5}
 }
 .keybox{
  padding:17px;margin-top:15px;border:1px dashed #ff5555;
- border-radius:12px;background:#100909
+ border-radius:12px;background:#100909;overflow-wrap:anywhere
 }
 .keytext{
  font-size:27px;letter-spacing:3px;
- color:#ff7777;font-weight:bold;
- margin:17px 0;overflow-wrap:anywhere
+ color:#ff7777;font-weight:bold;margin:17px 0
 }
 .tablewrap{
  overflow-x:auto;margin-top:15px;
  border:1px solid #512626;border-radius:10px
 }
-table{width:100%;min-width:650px;border-collapse:collapse}
+table{width:100%;min-width:850px;border-collapse:collapse}
 th,td{
  padding:13px;text-align:left;font-size:12px;
- border-bottom:1px solid #382020
+ border-bottom:1px solid #382020;vertical-align:middle
 }
 th{background:#271010;color:#ff9999}
 td{color:#eee}
 footer{text-align:center;color:#886565;font-size:10px;margin:25px}
 .badge{
- display:inline-block;padding:5px 9px;
- border-radius:20px;background:#351010;
- color:#ff9999;font-size:10px
+ display:inline-block;padding:5px 9px;border-radius:20px;
+ background:#351010;color:#ff9999;font-size:10px
 }
+.device{
+ max-width:210px;overflow-wrap:anywhere;
+ color:#e5aaaa;font-size:11px
+}
+.active{color:#65e69a}
+.expired{color:#ffbd65}
+.revoked{color:#ff6969}
+.small{font-size:10px;color:#b99494}
 @media(max-width:600px){
  body{padding:10px}
  header,.panel{padding:16px}
@@ -79,75 +80,61 @@ footer{text-align:center;color:#886565;font-size:10px;margin:25px}
 }
 </style>
 </head>
-
 <body>
 <main class="wrap">
-
 <header>
  <h1>MARFIN VIP</h1>
  <p>NUMERIC LICENSE CONTROL CENTER</p>
- <span class="badge">ADMIN SYSTEM V3.0</span>
+ <span class="badge">ADMIN SYSTEM V4.0</span>
 </header>
 
 <section class="panel" id="login">
  <h2>ADMIN AUTHENTICATION</h2>
  <label>ADMIN TOKEN</label>
  <input id="token" type="password"
- placeholder="Masukkan ADMIN TOKEN"
- autocomplete="off">
+ placeholder="Masukkan ADMIN TOKEN" autocomplete="off">
  <button id="loginBtn">MASUK PANEL</button>
- <div id="loginMsg" class="status">
- Menunggu autentikasi admin.
- </div>
+ <div id="loginMsg" class="status">Menunggu autentikasi admin.</div>
 </section>
 
 <div id="dashboard" class="hidden">
-
 <section class="panel">
  <h2>GENERATE LICENSE KEY</h2>
-
  <div class="status">
  FORMAT KEY: 10 DIGIT ANGKA<br>
  MASA AKTIF: 24 JAM
  </div>
-
  <label>CATATAN</label>
- <input id="note" maxlength="120"
- placeholder="Nama pengguna / keterangan">
-
+ <input id="note" maxlength="120" placeholder="Nama pengguna / keterangan">
  <button id="create">GENERATE KEY SEKARANG</button>
-
  <div id="newKey" class="keybox hidden"></div>
 </section>
 
 <section class="panel">
  <h2>SYSTEM MAINTENANCE</h2>
- <div id="maintenanceStatus" class="status">
- Memuat status sistem...
- </div>
- <button id="maintenance" class="secondary">
- UBAH STATUS
- </button>
+ <div id="maintenanceStatus" class="status">Memuat status sistem...</div>
+ <button id="maintenance" class="secondary">UBAH STATUS</button>
 </section>
 
 <section class="panel">
  <h2>LICENSE DATABASE</h2>
  <button id="refresh" class="secondary">REFRESH DATA</button>
-
+ <div class="small">Menampilkan maksimal 100 license terbaru.</div>
  <div class="tablewrap">
  <table>
  <thead>
  <tr>
- <th>ID</th>
- <th>KEY</th>
- <th>DURASI</th>
- <th>EXPIRES</th>
- <th>STATUS</th>
- <th>AKSI</th>
+  <th>ID</th>
+  <th>LICENSE KEY</th>
+  <th>DEVICE ID</th>
+  <th>DURASI</th>
+  <th>EXPIRES</th>
+  <th>STATUS</th>
+  <th>AKSI</th>
  </tr>
  </thead>
  <tbody id="keys">
- <tr><td colspan="6">Belum ada data.</td></tr>
+ <tr><td colspan="7">Belum ada data.</td></tr>
  </tbody>
  </table>
  </div>
@@ -155,14 +142,12 @@ footer{text-align:center;color:#886565;font-size:10px;margin:25px}
 
 <button id="logout" class="secondary">LOGOUT ADMIN</button>
 </div>
-
 <footer>MARFIN VIP • LICENSE SECURITY SYSTEM</footer>
 </main>
 
 <script>
 let adminToken="";
 let maintenanceOn=false;
-
 const $=id=>document.getElementById(id);
 
 async function api(method="GET",body){
@@ -176,11 +161,7 @@ async function api(method="GET",body){
  });
 
  const data=await response.json();
-
- if(!response.ok){
-  throw new Error(data.message||"Permintaan gagal.");
- }
-
+ if(!response.ok)throw new Error(data.message||"Permintaan gagal.");
  return data;
 }
 
@@ -195,10 +176,25 @@ function showDate(value){
  return value?new Date(value).toLocaleString("id-ID"):"-";
 }
 
+function getStatus(key){
+ if(key.revoked_at)return "DICABUT";
+ if(!key.expires_at)return "BELUM AKTIF";
+ if(new Date(key.expires_at)<=new Date())return "EXPIRED";
+ return "AKTIF";
+}
+
+async function copyText(value){
+ try{
+  await navigator.clipboard.writeText(String(value));
+  alert("Berhasil disalin.");
+ }catch{
+  prompt("Salin teks berikut:",String(value));
+ }
+}
+
 async function load(){
  const data=await api();
-
- maintenanceOn=data.maintenance;
+ maintenanceOn=Boolean(data.maintenance);
 
  $("maintenanceStatus").textContent=
   maintenanceOn?"MAINTENANCE AKTIF":"SISTEM NORMAL";
@@ -207,33 +203,48 @@ async function load(){
   maintenanceOn?"MATIKAN MAINTENANCE":"AKTIFKAN MAINTENANCE";
 
  $("keys").innerHTML=data.keys.map(key=>{
-  const status=key.revoked_at
-   ?"DICABUT"
-   :new Date(key.expires_at)<=new Date()
-   ?"EXPIRED":"AKTIF";
+  const status=getStatus(key);
+  const statusClass=
+   status==="AKTIF"?"active":
+   status==="EXPIRED"?"expired":"revoked";
 
   return `
    <tr>
-    <td>${key.id}</td>
-    <td>${esc(key.key_prefix)}</td>
+    <td>${esc(key.id)}</td>
+    <td>
+     <strong>${esc(key.key_prefix||"-")}</strong><br>
+     <button class="secondary" data-copy="${esc(key.key_prefix||"")}">
+      COPY KEY
+     </button>
+    </td>
+    <td>
+     <div class="device">${esc(key.device_id||"BELUM TERIKAT")}</div>
+     ${key.device_id?`<button class="secondary" data-device="${esc(key.device_id)}">COPY ID</button>`:""}
+    </td>
     <td>24 Jam</td>
     <td>${showDate(key.expires_at)}</td>
-    <td>${status}</td>
+    <td><strong class="${statusClass}">${status}</strong></td>
     <td>
      ${status==="AKTIF"
-      ?`<button class="danger"
-       data-revoke="${key.id}">CABUT</button>`
+      ?`<button class="danger" data-revoke="${esc(key.id)}">CABUT</button>`
       :"—"}
     </td>
    </tr>
   `;
- }).join("")||
- '<tr><td colspan="6">Belum ada key.</td></tr>';
+ }).join("")||'<tr><td colspan="7">Belum ada key.</td></tr>';
+
+ document.querySelectorAll("[data-copy]").forEach(button=>{
+  button.onclick=()=>copyText(button.dataset.copy);
+ });
+
+ document.querySelectorAll("[data-device]").forEach(button=>{
+  button.onclick=()=>copyText(button.dataset.device);
+ });
 
  document.querySelectorAll("[data-revoke]").forEach(button=>{
   button.onclick=async()=>{
    if(!confirm("Cabut license key ini?"))return;
-
+   button.disabled=true;
    try{
     await api("POST",{
      action:"revoke",
@@ -242,6 +253,7 @@ async function load(){
     await load();
    }catch(error){
     alert(error.message);
+    button.disabled=false;
    }
   };
  });
@@ -249,14 +261,11 @@ async function load(){
 
 $("loginBtn").onclick=async()=>{
  adminToken=$("token").value.trim();
-
  if(!adminToken){
   $("loginMsg").textContent="Token admin wajib diisi.";
   return;
  }
-
  $("loginBtn").disabled=true;
-
  try{
   await load();
   $("login").classList.add("hidden");
@@ -272,7 +281,6 @@ $("loginBtn").onclick=async()=>{
 $("create").onclick=async()=>{
  const button=$("create");
  button.disabled=true;
-
  try{
   const data=await api("POST",{
    action:"create",
@@ -295,23 +303,11 @@ $("create").onclick=async()=>{
 
   const copy=document.createElement("button");
   copy.textContent="SALIN LICENSE KEY";
+  copy.onclick=()=>copyText(data.key);
 
-  copy.onclick=async()=>{
-   try{
-    await navigator.clipboard.writeText(data.key);
-    copy.textContent="BERHASIL DISALIN";
-   }catch{
-    alert("Salin key secara manual: "+data.key);
-   }
-  };
-
-  $("newKey").append(
-   heading,key,expiry,copy
-  );
-
+  $("newKey").append(heading,key,expiry,copy);
   $("note").value="";
   await load();
-
  }catch(error){
   alert(error.message);
  }finally{
@@ -320,6 +316,8 @@ $("create").onclick=async()=>{
 };
 
 $("maintenance").onclick=async()=>{
+ const button=$("maintenance");
+ button.disabled=true;
  try{
   await api("POST",{
    action:"maintenance",
@@ -328,11 +326,15 @@ $("maintenance").onclick=async()=>{
   await load();
  }catch(error){
   alert(error.message);
+ }finally{
+  button.disabled=false;
  }
 };
 
 $("refresh").onclick=()=>{
- load().catch(error=>alert(error.message));
+ $("refresh").disabled=true;
+ load().catch(error=>alert(error.message))
+ .finally(()=>$("refresh").disabled=false);
 };
 
 $("logout").onclick=()=>{
@@ -343,7 +345,7 @@ $("logout").onclick=()=>{
  $("loginMsg").textContent="Silakan login kembali.";
  $("newKey").classList.add("hidden");
 };
-
 </script>
 </body>
 </html>
+
