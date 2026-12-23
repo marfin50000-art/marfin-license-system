@@ -1,6 +1,6 @@
 
 import { neon } from "@neondatabase/serverless";
-import { createHash, randomBytes } from "node:crypto";
+import { createHash, randomInt } from "node:crypto";
 
 export function getSql() {
   const url = process.env.DATABASE_URL;
@@ -66,7 +66,7 @@ export function hashKey(key) {
     );
   }
 
-  const normalizedKey = String(key).trim().toUpperCase();
+  const normalizedKey = String(key).trim();
 
   return createHash("sha256")
     .update(`${secret}:${normalizedKey}`)
@@ -74,7 +74,5 @@ export function hashKey(key) {
 }
 
 export function generateKey() {
-  const raw = randomBytes(16).toString("hex").toUpperCase();
-
-  return `MARFIN-${raw.match(/.{1,8}/g).join("-")}`;
+  return String(randomInt(1000000000, 10000000000));
 }
