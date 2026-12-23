@@ -9,11 +9,7 @@ import {
   generateKey
 } from "./_db.js";
 
-const allowedDurations = new Set([
-  3600,
-  7200,
-  ...Array.from({ length: 30 }, (_, i) => (i + 1) * 86400)
-]);
+const DURATION = 86400;
 
 export default async function handler(req, res) {
   if (!["GET", "POST"].includes(req.method)) {
@@ -25,7 +21,6 @@ export default async function handler(req, res) {
   try {
     const sql = getSql();
 
-    // AMBIL DATA ADMIN
     if (req.method === "GET") {
       const [settings] = await sql`
         SELECT maintenance FROM settings WHERE id = 1
@@ -54,53 +49,59 @@ export default async function handler(req, res) {
 
     const body = readBody(req);
 
-    // BUAT KEY BARU
+    // GENERATE KEY 10 DIGIT
     if (body.action === "create") {
-      const duration = Number(body.durationSeconds);
-
-      if (!allowedDurations.has(duration)) {
-        return json(res, 400, {
-          ok: false,
-          message: "Durasi key tidak valid."
-        });
-      }
-
       const note = typeof body.note === "string"
         ? body.note.trim().slice(0, 120)
         : "";
 
-      const key = generateKey();
-      const keyHash = hashKey(key);
-      const prefix = key.slice(0, 15);
+      let key;
+      let rows;
 
-      const rows = await sql`
-        INSERT INTO license_keys (
-          key_hash,
-          key_prefix,
-          duration_seconds,
-          expires_at,
-          note
-        )
-        VALUES (
-          ${keyHash},
-          ${prefix},
-          ${duration},
-          NOW() + (${duration} * INTERVAL '1 second'),
-          ${note}
-        )
-        RETURNING id, expires_at
-      `;
+      // Coba ulang jika terjadi benturan key
+      for (let attempt = 0; attempt < 5; attempt++) {
+        key = generateKey();
+        const keyHash = hashKey(key);
+
+        rows = await sql`
+          INSERT INTO license_keys (
+            key_hash,
+            key_prefix,
+            duration_seconds,
+            expires_at,
+            note
+          )
+          VALUES (
+            ${keyHash},
+            ${key},
+            ${DURATION},
+            NOW() + INTERVAL '24 hours',
+            ${note}
+          )
+          ON CONFLICT (key_hash) DO NOTHING
+          RETURNING id, expires_at
+        `;
+
+        if (rows.length > 0) break;
+      }
+
+      if (!rows || rows.length === 0) {
+        return json(res, 503, {
+          ok: false,
+          message: "Gagal membuat key unik. Silakan coba lagi."
+        });
+      }
 
       return json(res, 201, {
         ok: true,
         key,
         id: rows[0].id,
         expiresAt: rows[0].expires_at,
-        message: "Key berhasil dibuat. Simpan key ini."
+        message: "Key 10 digit berhasil dibuat."
       });
     }
 
-    // CABUT KEY
+    // REVOKE KEY
     if (body.action === "revoke") {
       const id = Number(body.id);
 
@@ -133,15 +134,13 @@ export default async function handler(req, res) {
       if (typeof body.enabled !== "boolean") {
         return json(res, 400, {
           ok: false,
-          message: "Status maintenance harus true atau false."
+          message: "Status maintenance tidak valid."
         });
       }
 
-      const enabled = body.enabled;
-
       await sql`
         INSERT INTO settings (id, maintenance, updated_at)
-        VALUES (1, ${enabled}, NOW())
+        VALUES (1, ${body.enabled}, NOW())
         ON CONFLICT (id)
         DO UPDATE SET
           maintenance = EXCLUDED.maintenance,
@@ -150,8 +149,8 @@ export default async function handler(req, res) {
 
       return json(res, 200, {
         ok: true,
-        maintenance: enabled,
-        message: enabled
+        maintenance: body.enabled,
+        message: body.enabled
           ? "Maintenance diaktifkan."
           : "Maintenance dimatikan."
       });
