@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090707">
+<title>MARFIN VIP - DEVICE TEST</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;padding:25px 16px;
+ display:grid;place-items:center;
+ background:#090707;color:white;
+ font-family:Arial,sans-serif
+}
+.card{
+ width:100%;max-width:420px;padding:25px;
+ border:1px solid #713333;border-radius:18px;
+ background:linear-gradient(145deg,#211010,#100909);
+ box-shadow:0 20px 60px #000
+}
+.logo{
+ text-align:center;color:#ff5555;
+ font-size:25px;font-weight:900;letter-spacing:4px
+}
+p{color:#c5a5a5;font-size:13px;line-height:1.6}
+input{
+ width:100%;padding:15px;margin-top:12px;
+ border:1px solid #713333;border-radius:9px;
+ background:#090707;color:white;
+ text-align:center;font-size:17px;letter-spacing:3px
+}
+button{
+ width:100%;padding:15px;margin-top:15px;
+ border:1px solid #ff6868;border-radius:10px;
+ background:#c71919;color:white;font-weight:bold
+}
+.result{
+ display:none;margin-top:17px;padding:14px;
+ border:1px solid #713333;border-radius:10px;
+ background:#160a0a;font-size:13px;line-height:1.7;
+ overflow-wrap:anywhere
+}
+a{display:block;text-align:center;margin-top:20px;color:#ff9999;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="card">
+ <div class="logo">MARFIN VIP</div>
+ <h2>DEVICE TEST</h2>
+ <p>
+ Test verifikasi license menggunakan ID perangkat uji.
+ Key utama dan data perangkat asli tidak diubah.
+ </p>
+
+ <input id="key" maxlength="10" inputmode="numeric"
+ placeholder="10 DIGIT LICENSE KEY">
+
+ <button id="test">TEST DIFFERENT DEVICE</button>
+
+ <div class="result" id="result"></div>
+ <a href="/">BACK TO LICENSE SYSTEM</a>
+</div>
+
+<script>
+const keyInput=document.getElementById("key");
+const button=document.getElementById("test");
+const result=document.getElementById("result");
+
+keyInput.addEventListener("input",()=>{
+ keyInput.value=keyInput.value.replace(/\D/g,"").slice(0,10);
+});
+
+button.addEventListener("click",async()=>{
+ const key=keyInput.value.trim();
+
+ result.style.display="block";
+
+ if(!/^[0-9]{10}$/.test(key)){
+  result.textContent="Masukkan key 10 digit.";
+  return;
+ }
+
+ button.disabled=true;
+ button.textContent="TESTING...";
+ result.textContent="Menghubungi server...";
+
+ try{
+  const response=await fetch("/api/verify",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    key:key,
+    deviceId:"MARFIN-TEST-DEVICE-000000000001"
+   })
+  });
+
+  const data=await response.json();
+
+  if(data.valid){
+   result.textContent="PERINGATAN: Server menerima ID pengujian. Periksa kembali aturan penguncian perangkat.";
+  }else{
+   result.textContent="HASIL: "+data.message;
+  }
+
+ }catch(error){
+  result.textContent="Server connection failed.";
+ }finally{
+  button.disabled=false;
+  button.textContent="TEST DIFFERENT DEVICE";
+ }
+});
+</script>
+</body>
+</html>
