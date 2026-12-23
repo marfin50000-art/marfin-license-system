@@ -1,62 +1,132 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090707">
-<title>MARFIN VIP</title>
+<title>MARFIN VIP — GET LICENSE KEY</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:#090707;color:white;font-family:Arial,sans-serif}
-.intro{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;text-align:center;padding:25px;overflow:hidden;background:radial-gradient(ellipse at center,#4b0808 0%,#160505 48%,#050505 100%);transition:opacity .7s,visibility .7s}
+body{
+ margin:0;min-height:100vh;
+ background:#090707;color:white;
+ font-family:Arial,sans-serif
+}
+.intro{
+ position:fixed;inset:0;z-index:10;
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;padding:25px;
+ background:radial-gradient(ellipse at center,#4b0808,#050505);
+ transition:.7s
+}
 .intro.hide{opacity:0;visibility:hidden}
-.intro-content{width:100%;max-width:440px;animation:enter 1s ease}
-@keyframes enter{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
-.intro-logo{width:100px;height:100px;margin:0 auto 28px;display:grid;place-items:center;border:2px solid #ff3838;border-radius:25px;background:linear-gradient(145deg,#501010,#100505);color:#ff5555;font-size:55px;font-weight:900;box-shadow:0 0 35px #ff222277;animation:glow 1.3s infinite alternate,float 2s ease-in-out infinite}
+.intro-content{width:100%;max-width:440px;animation:enter 1s}
+@keyframes enter{
+ from{opacity:0;transform:scale(.88)}
+ to{opacity:1;transform:scale(1)}
+}
+.intro-logo,.logo{
+ display:grid;place-items:center;
+ border:2px solid #ff3838;
+ background:linear-gradient(145deg,#501010,#100505);
+ color:#ff5555;font-weight:900;
+ box-shadow:0 0 35px #ff222277
+}
+.intro-logo{
+ width:100px;height:100px;margin:0 auto 28px;
+ border-radius:25px;font-size:55px;
+ animation:glow 1.3s infinite alternate,float 2s infinite
+}
 @keyframes glow{to{box-shadow:0 0 55px #ff2222cc}}
 @keyframes float{50%{transform:translateY(-9px)}}
-.intro h1{margin:0;font-size:34px;letter-spacing:5px}
-.intro p{color:#e2aaaa;font-size:11px;letter-spacing:3px;line-height:1.8;margin:14px 0 30px}
-.loading{width:85%;height:10px;margin:0 auto;border:1px solid #ff4545;border-radius:20px;background:#190707;overflow:hidden;box-shadow:0 0 15px #ff222255}
-.loading-bar{height:100%;width:0;background:linear-gradient(90deg,#9d0808,#ff2929,#ffaaaa);box-shadow:0 0 15px #ff2222;animation:load 3s linear forwards}
+.intro h1{font-size:34px;letter-spacing:5px;margin:0}
+.intro p{color:#e2aaaa;font-size:11px;letter-spacing:3px}
+.loading{
+ width:85%;height:10px;margin:30px auto 0;
+ border:1px solid #ff4545;border-radius:20px;
+ background:#190707;overflow:hidden
+}
+.loading-bar{
+ height:100%;width:0;
+ background:linear-gradient(90deg,#9d0808,#ff2929,#ffaaaa);
+ animation:load 3s linear forwards
+}
 @keyframes load{to{width:100%}}
 .loading-text{margin-top:15px;color:#ff7777;font-size:10px;letter-spacing:4px}
-.intro small{display:block;margin-top:30px;color:#a77b7b;font-size:10px;letter-spacing:3px}
-.app{display:none;min-height:100vh;padding:30px 17px;place-items:center;background:radial-gradient(ellipse at 50% 0%,#651313 0%,transparent 48%),radial-gradient(ellipse at 100% 100%,#300909,transparent 45%),#090707}
+.intro small{display:block;margin-top:30px;color:#a77b7b;font-size:10px}
+
+.app{
+ display:none;min-height:100vh;padding:30px 17px;
+ place-items:center;
+ background:radial-gradient(ellipse at 50% 0%,#651313,transparent 48%),#090707
+}
 .app.show{display:grid}
 .wrap{width:100%;max-width:440px}
 .brand{text-align:center;margin-bottom:25px}
-.logo{width:72px;height:72px;margin:auto auto 15px;display:grid;place-items:center;border:1px solid #ff3939;border-radius:20px;background:linear-gradient(145deg,#3b1010,#160707);color:#ff5555;font-size:31px;font-weight:900;box-shadow:0 0 30px #ff202044}
+.logo{
+ width:72px;height:72px;margin:0 auto 15px;
+ border-radius:20px;font-size:31px
+}
 .brand h1{font-size:29px;letter-spacing:4px;margin:0}
 .brand p{font-size:10px;letter-spacing:3px;color:#d38b8b}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:17px}
-.stat{text-align:center;padding:14px 5px;border:1px solid #512020;border-radius:12px;background:#180c0c}
+.stat{
+ text-align:center;padding:14px 5px;
+ border:1px solid #512020;border-radius:12px;background:#180c0c
+}
 .stat strong{display:block;color:#ff5151;font-size:17px}
 .stat span{font-size:9px;color:#c5a5a5;letter-spacing:1px}
-.card{padding:25px 21px;border:1px solid #6b2929;border-radius:19px;background:linear-gradient(145deg,#211010,#100909);box-shadow:0 20px 60px #000b,0 0 25px #e11d1d12}
+.card{
+ padding:25px 21px;border:1px solid #6b2929;
+ border-radius:19px;background:linear-gradient(145deg,#211010,#100909);
+ box-shadow:0 20px 60px #000b
+}
 .heading{display:flex;align-items:center;gap:10px}
 .dot{width:9px;height:9px;border-radius:50%;background:#ff3939;box-shadow:0 0 12px #ff3939}
-h2{font-size:20px;margin:0;letter-spacing:1px}
+h2{font-size:20px;margin:0}
 .sub{font-size:13px;color:#bca5a5;line-height:1.7;margin:12px 0 23px}
-button.action{width:100%;padding:16px;margin-top:16px;border:1px solid #ff6868;border-radius:11px;background:linear-gradient(100deg,#ef2929,#a90909);color:white;font-size:13px;font-weight:900;letter-spacing:1px;cursor:pointer;box-shadow:0 8px 25px #e11d1d30}
+.action{
+ width:100%;padding:16px;margin-top:16px;
+ border:1px solid #ff6868;border-radius:11px;
+ background:linear-gradient(100deg,#ef2929,#a90909);
+ color:white;font-size:13px;font-weight:900;
+ letter-spacing:1px;cursor:pointer
+}
 button:disabled{opacity:.5;cursor:wait}
-.telegram{display:block;text-decoration:none;text-align:center;padding:15px;margin-top:12px;border-radius:11px;border:1px solid #633333;background:#1c1010;color:#ffaaaa;font-size:11px;font-weight:bold;letter-spacing:1px}
-.result{display:none;margin-top:18px;padding:15px;border:1px solid #873333;border-radius:12px;background:#160a0a;line-height:1.7;overflow-wrap:anywhere;font-size:13px}
-.key{color:#ff7070;font-weight:bold;margin:12px 0;font-size:15px}
-.copy{background:#381414!important;border:1px solid #8e3939!important}
-.foot{text-align:center;margin-top:23px;color:#826767;font-size:10px;letter-spacing:1.5px}
+.telegram{
+ display:block;text-decoration:none;text-align:center;
+ padding:15px;margin-top:12px;border-radius:11px;
+ border:1px solid #633333;background:#1c1010;
+ color:#ffaaaa;font-size:11px;font-weight:bold
+}
+.result{
+ display:none;margin-top:18px;padding:15px;
+ border:1px solid #873333;border-radius:12px;
+ background:#160a0a;line-height:1.7;
+ overflow-wrap:anywhere;font-size:13px
+}
+.key{
+ color:#ff7070;font-weight:bold;
+ margin:15px 0;font-size:27px;letter-spacing:3px
+}
+.copy{background:#381414;border:1px solid #8e3939}
+.foot{text-align:center;margin-top:23px;color:#826767;font-size:10px}
 .admin{text-align:center;margin-top:17px}
 .admin a{color:#bd7777;text-decoration:none;font-size:11px;letter-spacing:2px}
+@media(max-width:400px){
+ .key{font-size:23px;letter-spacing:1px}
+}
 </style>
 </head>
+
 <body>
 
 <section class="intro" id="intro">
  <div class="intro-content">
   <div class="intro-logo">M</div>
   <h1>MARFIN VIP</h1>
-  <p>PREMIUM LICENSE SYSTEM</p>
+  <p>NUMERIC LICENSE SYSTEM</p>
   <div class="loading"><div class="loading-bar"></div></div>
   <div class="loading-text">INITIALIZING SYSTEM...</div>
   <small>WELCOME TO MARFIN VIP</small>
@@ -65,25 +135,44 @@ button:disabled{opacity:.5;cursor:wait}
 
 <main class="app" id="app">
 <div class="wrap">
+
 <header class="brand">
  <div class="logo">M</div>
  <h1>MARFIN VIP</h1>
  <p>PREMIUM LICENSE SYSTEM</p>
 </header>
+
 <div class="stats">
  <div class="stat"><strong>24H</strong><span>VALIDITY</span></div>
  <div class="stat"><strong>1</strong><span>DEVICE</span></div>
- <div class="stat"><strong>FAST</strong><span>DELIVERY</span></div>
+ <div class="stat"><strong>10</strong><span>DIGIT KEY</span></div>
 </div>
+
 <section class="card">
- <div class="heading"><span class="dot"></span><h2>GET LICENSE KEY</h2></div>
- <p class="sub">Generate your MARFIN VIP license key instantly. Your license is valid for 24 hours.</p>
- <button class="action" id="get">GET LICENSE KEY</button>
+ <div class="heading">
+  <span class="dot"></span>
+  <h2>GET LICENSE KEY</h2>
+ </div>
+
+ <p class="sub">
+ Generate your MARFIN VIP numeric license key.
+ Each license is valid for 24 hours.
+ </p>
+
+ <button class="action" id="get">GENERATE LICENSE KEY</button>
+
  <div id="result" class="result" role="status"></div>
- <a class="telegram" href="https://t.me/MarfinMODS" target="_blank" rel="noopener">JOIN TELEGRAM CHANNEL</a>
+
+ <a class="telegram"
+ href="https://t.me/MarfinMODS"
+ target="_blank" rel="noopener">
+ JOIN TELEGRAM CHANNEL
+ </a>
 </section>
+
 <p class="foot">SECURED BY MARFIN VIP</p>
 <div class="admin"><a href="/admin.html">ADMIN PANEL</a></div>
+
 </div>
 </main>
 
@@ -93,49 +182,34 @@ button:disabled{opacity:.5;cursor:wait}
 const intro=document.getElementById("intro");
 const app=document.getElementById("app");
 const bgMusic=document.getElementById("bgMusic");
+const btn=document.getElementById("get");
+const result=document.getElementById("result");
 
-bgMusic.volume=0.5;
-let musicPlaying=false;
+bgMusic.volume=.5;
 
 function startMusic(){
- if(musicPlaying) return;
-
- bgMusic.play().then(()=>{
-  musicPlaying=true;
-  document.removeEventListener("pointerdown",startMusic);
-  document.removeEventListener("keydown",startMusic);
- }).catch(()=>{
-  // Browser mungkin memblokir autoplay.
-  // Coba kembali setelah interaksi pengguna.
- });
+ bgMusic.play().catch(()=>{});
 }
 
-// COBA PUTAR MUSIK SEJAK INTRO DIMULAI
-startMusic();
-
-// Jika autoplay diblokir, coba saat pengguna mengetuk layar.
-document.addEventListener("pointerdown",startMusic);
-document.addEventListener("keydown",startMusic);
+document.addEventListener("pointerdown",startMusic,{once:true});
+document.addEventListener("keydown",startMusic,{once:true});
 
 setTimeout(()=>{
  intro.classList.add("hide");
-
  setTimeout(()=>{
   intro.style.display="none";
   app.classList.add("show");
  },700);
-
 },3000);
-
-const btn=document.getElementById("get");
-const result=document.getElementById("result");
 
 function getDeviceId(){
  let id=localStorage.getItem("marfin_device_id");
+
  if(!id){
   id=crypto.randomUUID();
   localStorage.setItem("marfin_device_id",id);
  }
+
  return id;
 }
 
@@ -156,6 +230,11 @@ btn.addEventListener("click",async()=>{
 
   if(!response.ok||!data.ok){
    result.textContent=data.message||"Failed to generate license key.";
+   return;
+  }
+
+  if(!/^[0-9]{10}$/.test(data.key)){
+   result.textContent="Server returned an invalid key format.";
    return;
   }
 
@@ -180,7 +259,7 @@ btn.addEventListener("click",async()=>{
     await navigator.clipboard.writeText(data.key);
     copy.textContent="COPIED SUCCESSFULLY";
    }catch{
-    copy.textContent="COPY FAILED - SELECT KEY MANUALLY";
+    copy.textContent="COPY MANUALLY: "+data.key;
    }
   };
 
@@ -190,9 +269,10 @@ btn.addEventListener("click",async()=>{
   result.textContent="Server connection failed. Please try again.";
  }finally{
   btn.disabled=false;
-  btn.textContent="GET LICENSE KEY";
+  btn.textContent="GENERATE LICENSE KEY";
  }
 });
 </script>
+
 </body>
 </html>
