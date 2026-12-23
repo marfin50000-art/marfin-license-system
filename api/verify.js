@@ -54,6 +54,21 @@ export default async function handler(req, res) {
 
     const keyHash = hashKey(key.trim());
 
+    // Ikat key yang belum memiliki perangkat.
+    // UPDATE bersyarat memastikan hanya satu perangkat
+    // yang berhasil mendapatkan ikatan pertama.
+    await sql`
+      UPDATE license_keys
+      SET
+        device_id = ${deviceId},
+        activated_at = COALESCE(activated_at, NOW())
+      WHERE key_hash = ${keyHash}
+        AND device_id IS NULL
+        AND revoked_at IS NULL
+        AND expires_at > NOW()
+    `;
+
+    // Ambil data terbaru setelah proses pengikatan.
     const rows = await sql`
       SELECT expires_at, revoked_at, device_id
       FROM license_keys
@@ -79,6 +94,14 @@ export default async function handler(req, res) {
       });
     }
 
+    if (!item.expires_at || new Date(item.expires_at) <= new Date()) {
+      return json(res, 200, {
+        ok: true,
+        valid: false,
+        message: "License key sudah kedaluwarsa."
+      });
+    }
+
     if (item.device_id !== deviceId) {
       return json(res, 200, {
         ok: true,
@@ -87,22 +110,10 @@ export default async function handler(req, res) {
       });
     }
 
-    const [status] = await sql`
-      SELECT (${item.expires_at} > NOW()) AS active
-    `;
-
-    if (!status.active) {
-      return json(res, 200, {
-        ok: true,
-        valid: false,
-        message: "License key sudah kedaluwarsa."
-      });
-    }
-
     return json(res, 200, {
       ok: true,
       valid: true,
-      message: "License key aktif.",
+      message: "License key aktif dan perangkat berhasil diverifikasi.",
       expiresAt: item.expires_at
     });
 
