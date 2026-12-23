@@ -5,141 +5,158 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090707">
-<title>MARFIN VIP — ADMIN</title>
+<title>MARFIN VIP — ADMIN CONTROL</title>
+
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;padding:18px;min-height:100vh;
- background:radial-gradient(ellipse at top,#481010,transparent 48%),#090707;
- color:white;font-family:Arial,sans-serif
+ margin:0;padding:15px;min-height:100vh;
+ background:radial-gradient(ellipse at top,#501010,transparent 50%),#090707;
+ color:#fff;font-family:Arial,sans-serif
 }
 .wrap{max-width:950px;margin:auto}
-header{
- padding:22px;border:1px solid #692626;border-radius:17px;
- background:linear-gradient(120deg,#281010,#100909);
- margin:12px 0 20px;box-shadow:0 10px 35px #0008
+header,.panel{
+ border:1px solid #642727;
+ border-radius:17px;
+ background:linear-gradient(145deg,#251010,#100909);
+ box-shadow:0 12px 35px #0008;
+ padding:21px;margin:15px 0
 }
-header h1{font-size:21px;letter-spacing:3px;margin:0}
+header h1{font-size:22px;letter-spacing:3px;margin:0}
 header p{font-size:10px;letter-spacing:3px;color:#ff7777}
-.panel{
- padding:21px;margin-bottom:17px;border:1px solid #572626;
- border-radius:17px;background:linear-gradient(145deg,#211010,#100909);
- box-shadow:0 12px 35px #0007
-}
-h2{font-size:16px;letter-spacing:1.5px;margin:0 0 18px}
-label{display:block;margin:12px 0 8px;font-size:11px;color:#e5aaaa}
-input,select{
+h2{font-size:15px;letter-spacing:2px;margin:0 0 18px}
+label{display:block;font-size:11px;color:#e9aaaa;margin:12px 0 8px}
+input{
  width:100%;padding:14px;border:1px solid #683333;
  border-radius:10px;background:#100909;color:white;outline:none
 }
-input:focus,select:focus{border-color:#ff4545}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+input:focus{border-color:#ff4545}
 button{
- padding:13px 17px;margin:10px 6px 0 0;border:1px solid #ff6565;
- border-radius:10px;background:linear-gradient(100deg,#ed3030,#a50b0b);
+ padding:13px 17px;margin:10px 5px 0 0;
+ border:1px solid #ff6565;border-radius:10px;
+ background:linear-gradient(100deg,#ed3030,#a50b0b);
  color:white;font-weight:bold;cursor:pointer
 }
 button:disabled{opacity:.5}
 .secondary{background:#251010;border-color:#713333}
 .danger{background:#351010;border-color:#a43b3b}
+.hidden{display:none!important}
 .status{
- padding:14px;border:1px solid #512626;border-radius:10px;
- background:#100909;color:#ffb1b1;margin-top:12px
+ padding:14px;border:1px solid #512626;
+ border-radius:10px;background:#100909;
+ color:#ffb1b1;margin-top:12px;font-size:13px
 }
 .keybox{
- padding:16px;margin-top:15px;border:1px dashed #ff5555;
- border-radius:12px;background:#100909;overflow-wrap:anywhere
+ padding:17px;margin-top:15px;border:1px dashed #ff5555;
+ border-radius:12px;background:#100909
 }
-.keytext{color:#ff7777;font-weight:bold;margin:13px 0}
-.tablewrap{overflow-x:auto;margin-top:15px;border:1px solid #512626;border-radius:10px}
+.keytext{
+ font-size:27px;letter-spacing:3px;
+ color:#ff7777;font-weight:bold;
+ margin:17px 0;overflow-wrap:anywhere
+}
+.tablewrap{
+ overflow-x:auto;margin-top:15px;
+ border:1px solid #512626;border-radius:10px
+}
 table{width:100%;min-width:650px;border-collapse:collapse}
-th,td{padding:13px;text-align:left;font-size:12px;border-bottom:1px solid #382020}
+th,td{
+ padding:13px;text-align:left;font-size:12px;
+ border-bottom:1px solid #382020
+}
 th{background:#271010;color:#ff9999}
 td{color:#eee}
-.hidden{display:none}
-small{color:#d49b9b}
-footer{text-align:center;color:#886565;font-size:10px;margin:25px 0}
+footer{text-align:center;color:#886565;font-size:10px;margin:25px}
+.badge{
+ display:inline-block;padding:5px 9px;
+ border-radius:20px;background:#351010;
+ color:#ff9999;font-size:10px
+}
 @media(max-width:600px){
- body{padding:12px}
- .row{grid-template-columns:1fr}
- .panel{padding:16px}
+ body{padding:10px}
+ header,.panel{padding:16px}
  header h1{font-size:18px}
 }
 </style>
 </head>
+
 <body>
 <main class="wrap">
 
 <header>
- <h1>MARFIN VIP / ADMIN</h1>
- <p>KEY CONTROL CENTER • VERSION 2.0</p>
+ <h1>MARFIN VIP</h1>
+ <p>NUMERIC LICENSE CONTROL CENTER</p>
+ <span class="badge">ADMIN SYSTEM V3.0</span>
 </header>
 
 <section class="panel" id="login">
- <h2>ADMIN LOGIN</h2>
+ <h2>ADMIN AUTHENTICATION</h2>
  <label>ADMIN TOKEN</label>
- <input id="token" type="password" placeholder="Masukkan ADMIN_TOKEN" autocomplete="off">
+ <input id="token" type="password"
+ placeholder="Masukkan ADMIN TOKEN"
+ autocomplete="off">
  <button id="loginBtn">MASUK PANEL</button>
- <div id="loginMsg" class="status">Silakan login menggunakan token admin.</div>
+ <div id="loginMsg" class="status">
+ Menunggu autentikasi admin.
+ </div>
 </section>
 
 <div id="dashboard" class="hidden">
 
 <section class="panel">
- <h2>BUAT LICENSE KEY</h2>
- <div class="row">
-  <div>
-   <label>DURASI KEY</label>
-   <select id="duration">
-    <option value="3600">1 Jam</option>
-    <option value="7200">2 Jam</option>
-    <script>
-    for(let i=1;i<=30;i++){
-     document.write(`<option value="${i*86400}">${i} Hari</option>`);
-    }
-    </script>
-   </select>
-  </div>
-  <div>
-   <label>CATATAN</label>
-   <input id="note" maxlength="120" placeholder="Nama / keterangan">
-  </div>
+ <h2>GENERATE LICENSE KEY</h2>
+
+ <div class="status">
+ FORMAT KEY: 10 DIGIT ANGKA<br>
+ MASA AKTIF: 24 JAM
  </div>
- <button id="create">BUAT LICENSE KEY</button>
+
+ <label>CATATAN</label>
+ <input id="note" maxlength="120"
+ placeholder="Nama pengguna / keterangan">
+
+ <button id="create">GENERATE KEY SEKARANG</button>
+
  <div id="newKey" class="keybox hidden"></div>
 </section>
 
 <section class="panel">
  <h2>SYSTEM MAINTENANCE</h2>
- <div id="maintenanceStatus" class="status">Memuat...</div>
- <button id="maintenance" class="secondary">UBAH STATUS</button>
+ <div id="maintenanceStatus" class="status">
+ Memuat status sistem...
+ </div>
+ <button id="maintenance" class="secondary">
+ UBAH STATUS
+ </button>
 </section>
 
 <section class="panel">
- <h2>DAFTAR LICENSE KEY</h2>
+ <h2>LICENSE DATABASE</h2>
  <button id="refresh" class="secondary">REFRESH DATA</button>
+
  <div class="tablewrap">
-  <table>
-   <thead>
-    <tr>
-     <th>ID</th>
-     <th>KEY</th>
-     <th>DURASI</th>
-     <th>KEDALUWARSA</th>
-     <th>STATUS</th>
-     <th>AKSI</th>
-    </tr>
-   </thead>
-   <tbody id="keys">
-    <tr><td colspan="6">Belum dimuat.</td></tr>
-   </tbody>
-  </table>
+ <table>
+ <thead>
+ <tr>
+ <th>ID</th>
+ <th>KEY</th>
+ <th>DURASI</th>
+ <th>EXPIRES</th>
+ <th>STATUS</th>
+ <th>AKSI</th>
+ </tr>
+ </thead>
+ <tbody id="keys">
+ <tr><td colspan="6">Belum ada data.</td></tr>
+ </tbody>
+ </table>
  </div>
 </section>
 
-<button id="logout" class="secondary">KELUAR</button>
+<button id="logout" class="secondary">LOGOUT ADMIN</button>
 </div>
-<footer>SECURED BY MARFIN VIP</footer>
+
+<footer>MARFIN VIP • LICENSE SECURITY SYSTEM</footer>
 </main>
 
 <script>
@@ -169,22 +186,13 @@ async function api(method="GET",body){
 
 function esc(value){
  return String(value??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
+  "&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#39;"
  }[c]));
 }
 
 function showDate(value){
- return new Date(value).toLocaleString("id-ID");
-}
-
-function duration(seconds){
- return seconds%86400===0
-  ?seconds/86400+" hari"
-  :seconds/3600+" jam";
+ return value?new Date(value).toLocaleString("id-ID"):"-";
 }
 
 async function load(){
@@ -207,22 +215,24 @@ async function load(){
   return `
    <tr>
     <td>${key.id}</td>
-    <td>${esc(key.key_prefix)}...</td>
-    <td>${duration(key.duration_seconds)}</td>
+    <td>${esc(key.key_prefix)}</td>
+    <td>24 Jam</td>
     <td>${showDate(key.expires_at)}</td>
     <td>${status}</td>
     <td>
      ${status==="AKTIF"
-      ?`<button class="danger" data-revoke="${key.id}">CABUT</button>`
+      ?`<button class="danger"
+       data-revoke="${key.id}">CABUT</button>`
       :"—"}
     </td>
    </tr>
   `;
- }).join("")||'<tr><td colspan="6">Belum ada key.</td></tr>';
+ }).join("")||
+ '<tr><td colspan="6">Belum ada key.</td></tr>';
 
  document.querySelectorAll("[data-revoke]").forEach(button=>{
   button.onclick=async()=>{
-   if(!confirm("Yakin ingin mencabut key ini?"))return;
+   if(!confirm("Cabut license key ini?"))return;
 
    try{
     await api("POST",{
@@ -245,6 +255,8 @@ $("loginBtn").onclick=async()=>{
   return;
  }
 
+ $("loginBtn").disabled=true;
+
  try{
   await load();
   $("login").classList.add("hidden");
@@ -252,6 +264,8 @@ $("loginBtn").onclick=async()=>{
  }catch(error){
   adminToken="";
   $("loginMsg").textContent=error.message;
+ }finally{
+  $("loginBtn").disabled=false;
  }
 };
 
@@ -262,7 +276,7 @@ $("create").onclick=async()=>{
  try{
   const data=await api("POST",{
    action:"create",
-   durationSeconds:Number($("duration").value),
+   durationSeconds:86400,
    note:$("note").value
   });
 
@@ -270,27 +284,30 @@ $("create").onclick=async()=>{
   $("newKey").replaceChildren();
 
   const heading=document.createElement("b");
-  heading.textContent="KEY BARU BERHASIL DIBUAT";
+  heading.textContent="LICENSE KEY BERHASIL DIBUAT";
 
   const key=document.createElement("div");
   key.className="keytext";
   key.textContent=data.key;
 
-  const expiry=document.createElement("small");
+  const expiry=document.createElement("div");
   expiry.textContent="Kedaluwarsa: "+showDate(data.expiresAt);
 
   const copy=document.createElement("button");
-  copy.textContent="SALIN KEY";
+  copy.textContent="SALIN LICENSE KEY";
+
   copy.onclick=async()=>{
    try{
     await navigator.clipboard.writeText(data.key);
     copy.textContent="BERHASIL DISALIN";
    }catch{
-    alert("Gagal menyalin. Silakan salin key secara manual.");
+    alert("Salin key secara manual: "+data.key);
    }
   };
 
-  $("newKey").append(heading,key,expiry,document.createElement("br"),copy);
+  $("newKey").append(
+   heading,key,expiry,copy
+  );
 
   $("note").value="";
   await load();
@@ -324,7 +341,9 @@ $("logout").onclick=()=>{
  $("login").classList.remove("hidden");
  $("token").value="";
  $("loginMsg").textContent="Silakan login kembali.";
+ $("newKey").classList.add("hidden");
 };
+
 </script>
 </body>
 </html>
