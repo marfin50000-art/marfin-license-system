@@ -1,4 +1,3 @@
-
 import {
   getSql,
   json,
@@ -30,6 +29,7 @@ export default async function handler(req, res) {
         SELECT
           id,
           key_prefix,
+          device_id,
           duration_seconds,
           created_at,
           expires_at,
@@ -49,7 +49,6 @@ export default async function handler(req, res) {
 
     const body = readBody(req);
 
-    // GENERATE KEY 10 DIGIT
     if (body.action === "create") {
       const note = typeof body.note === "string"
         ? body.note.trim().slice(0, 120)
@@ -58,7 +57,6 @@ export default async function handler(req, res) {
       let key;
       let rows;
 
-      // Coba ulang jika terjadi benturan key
       for (let attempt = 0; attempt < 5; attempt++) {
         key = generateKey();
         const keyHash = hashKey(key);
@@ -88,7 +86,7 @@ export default async function handler(req, res) {
       if (!rows || rows.length === 0) {
         return json(res, 503, {
           ok: false,
-          message: "Gagal membuat key unik. Silakan coba lagi."
+          message: "Gagal membuat key unik."
         });
       }
 
@@ -97,11 +95,10 @@ export default async function handler(req, res) {
         key,
         id: rows[0].id,
         expiresAt: rows[0].expires_at,
-        message: "Key 10 digit berhasil dibuat."
+        message: "Key berhasil dibuat."
       });
     }
 
-    // REVOKE KEY
     if (body.action === "revoke") {
       const id = Number(body.id);
 
@@ -129,7 +126,6 @@ export default async function handler(req, res) {
       });
     }
 
-    // MAINTENANCE
     if (body.action === "maintenance") {
       if (typeof body.enabled !== "boolean") {
         return json(res, 400, {
