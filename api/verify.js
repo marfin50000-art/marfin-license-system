@@ -18,13 +18,12 @@ export default async function handler(req, res) {
 
     if (
       typeof key !== "string" ||
-      key.trim().length < 10 ||
-      key.length > 100
+      !/^[0-9]{10}$/.test(key.trim())
     ) {
       return json(res, 400, {
         ok: false,
         valid: false,
-        message: "License key tidak valid."
+        message: "Key harus terdiri dari 10 digit angka."
       });
     }
 
@@ -34,24 +33,15 @@ export default async function handler(req, res) {
       SELECT maintenance FROM settings WHERE id = 1
     `;
 
-    if (!settings) {
+    if (!settings || settings.maintenance) {
       return json(res, 503, {
         ok: false,
         valid: false,
-        message: "Pengaturan sistem belum tersedia."
+        message: "Sistem tidak tersedia."
       });
     }
 
-    if (settings.maintenance) {
-      return json(res, 503, {
-        ok: false,
-        valid: false,
-        maintenance: true,
-        message: "Sistem sedang maintenance."
-      });
-    }
-
-    const keyHash = hashKey(key.trim().toUpperCase());
+    const keyHash = hashKey(key.trim());
 
     const rows = await sql`
       SELECT expires_at, revoked_at
